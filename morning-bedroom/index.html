@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7:02 — 晨光里的卧室</title>
+<style>
+  html, body {
+    margin: 0; height: 100%; background: #141312; overflow: hidden;
+    font-family: "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    color: #f3ede4;
+  }
+  canvas#c { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  #ui { position: fixed; inset: 0; pointer-events: none; }
+  #loading {
+    position: fixed; inset: 0; display: grid; place-items: center;
+    background: #141312; transition: opacity .8s; z-index: 5;
+  }
+  #loading div { text-align: center; letter-spacing: .12em; font-size: 13px; opacity: .85; }
+  #loading b { display: block; font-weight: 400; font-size: 32px; letter-spacing: .06em; margin-bottom: 10px; color: #f6efe4; }
+  #hint {
+    position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%);
+    font-size: 12.5px; letter-spacing: .08em; opacity: 0; transition: opacity .6s;
+    text-shadow: 0 1px 10px #000b; white-space: nowrap;
+    background: rgba(20, 18, 16, 0.36); padding: 7px 16px; border-radius: 999px;
+    border: 1px solid rgba(245, 238, 228, 0.16); backdrop-filter: blur(6px);
+  }
+  #start {
+    position: fixed; inset: 0; display: none; place-items: center;
+    background: rgba(16, 15, 14, 0.56); backdrop-filter: blur(4px);
+    pointer-events: auto; cursor: pointer; z-index: 4;
+  }
+  #start .card { text-align: center; }
+  #start h1 { font-weight: 300; font-size: 56px; margin: 0 0 8px; letter-spacing: .06em; color: #faf4eb; }
+  #start p { margin: 4px 0; font-size: 14px; opacity: .82; letter-spacing: .14em; }
+  #start .go {
+    margin-top: 26px; display: inline-block; padding: 10px 26px;
+    border: 1px solid rgba(246, 239, 228, 0.45); border-radius: 999px;
+    font-size: 12.5px; letter-spacing: .18em; transition: background .25s, border-color .25s;
+  }
+  #start:hover .go { background: rgba(246, 239, 228, 0.12); border-color: rgba(246, 239, 228, 0.8); }
+  .back-portal {
+    position: fixed;
+    left: max(22px, env(safe-area-inset-left));
+    top: max(20px, env(safe-area-inset-top));
+    z-index: 20;
+    padding: 6px 14px;
+    border: 1px solid rgba(246, 239, 228, 0.28);
+    border-radius: 999px;
+    background: rgba(20, 18, 16, 0.56);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font: 500 12px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+    letter-spacing: 0.14em;
+    color: #f6efe4;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .back-portal:hover {
+    background: rgba(36, 32, 28, 0.85);
+    border-color: rgba(246, 239, 228, 0.65);
+    transform: translateX(-2px);
+  }
+  body.shot #ui, body.shot #loading, body.shot #start, body.shot .back-portal { display: none !important; }
+</style>
+</head>
+<body>
+<a class="back-portal" href="../">← 特效展厅</a>
+<canvas id="c"></canvas>
+<div id="ui">
+  <div id="hint">WASD 移动 · 鼠标环顾 · Shift 缓步 · Ctrl/Q 蹲伏 · C 电影巡游 · M 静音 · Esc 释放鼠标</div>
+</div>
+<div id="start"><div class="card"><h1>7:02</h1><p>晨光里的卧室 · A GENTLE MORNING</p><p class="go">点击进入漫游</p></div></div>
+<div id="loading"><div><b>7:02</b><span id="loadmsg">正在编织房间与晨光…</span></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

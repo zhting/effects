@@ -74,7 +74,7 @@ function subdirEffectsPlugin(): Plugin {
         if (!dirent.isDirectory() || dirent.name.startsWith('.') || IGNORED_DIRS.has(dirent.name)) {
           continue
         }
-        for (const staticDir of ['offline', 'audio']) {
+        for (const staticDir of ['offline', 'audio', 'bake']) {
           const staticSrc = resolve(rootDir, dirent.name, staticDir)
           if (existsSync(staticSrc)) {
             const staticDest = resolve(rootDir, 'dist', dirent.name, staticDir)
@@ -111,6 +111,9 @@ function htmlTitlePlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), htmlTitlePlugin(), subdirEffectsPlugin()],
+  worker: {
+    format: 'es',
+  },
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 2000,

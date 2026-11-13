@@ -25,11 +25,13 @@ describe('Effects Gallery 工程结构与子目录规范测试', () => {
     assert.ok(existsSync(resolve(rootDir, 'src/EffectCover.tsx')), '缺少 src/EffectCover.tsx')
   })
 
-  test('已收录 resin-island 与 qingyu-konbini 特效子目录', () => {
+  test('已收录 resin-island、qingyu-konbini、dayan-pagoda 与 morning-bedroom 特效子目录', () => {
     const subdirs = getEffectSubdirs()
     assert.ok(subdirs.includes('resin-island'), '应包含 resin-island 子目录')
     assert.ok(subdirs.includes('qingyu-konbini'), '应包含 qingyu-konbini 子目录')
-    assert.ok(subdirs.length >= 2, '至少包含 2 个特效子目录')
+    assert.ok(subdirs.includes('dayan-pagoda'), '应包含 dayan-pagoda 子目录')
+    assert.ok(subdirs.includes('morning-bedroom'), '应包含 morning-bedroom 子目录')
+    assert.ok(subdirs.length >= 4, '至少包含 4 个特效子目录')
   })
 
   test('每个特效子目录包含合法的 index.html、meta.json 与返回主界面导航', () => {
@@ -120,6 +122,17 @@ describe('Effects Gallery 工程结构与子目录规范测试', () => {
       readFileSync(resolve(rootDir, narrationPath)),
       '生产构建必须完整保留大雁塔的固定解说录音',
     )
+    assert.ok(
+      existsSync(resolve(rootDir, 'dist/morning-bedroom/index.html')),
+      '构建产物缺少 dist/morning-bedroom/index.html',
+    )
+    for (const staticFile of [
+      'morning-bedroom/bake/gi.bin',
+      'morning-bedroom/audio/ambience.m4a',
+      'morning-bedroom/audio/music.m4a',
+    ]) {
+      assert.ok(existsSync(resolve(rootDir, 'dist', staticFile)), `构建产物缺少 dist/${staticFile}`)
+    }
     const mainChunks = readdirSync(resolve(rootDir, 'dist/assets')).filter((f) => /^main-.*\.js$/.test(f))
     for (const chunk of mainChunks) {
       const code = readFileSync(resolve(rootDir, 'dist/assets', chunk), 'utf-8')

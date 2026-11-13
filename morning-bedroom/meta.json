@@ -1,0 +1,31 @@
+{
+  "title": "晨光里的卧室",
+  "subtitle": "Morning Bedroom · 7:02",
+  "category": "WebGL / 实时漫游与烘焙全局光",
+  "summary": "一间全部由代码程序化构建的奶油莫兰迪女性卧室，定格在清晨七点零二分。基于离线 CPU 路径追踪烘焙的逐顶点漫反射全局光（gi.bin）、盒投影室内反射探针与自定义 HDR 电影调色管线，支持第一人称漫游与自动电影巡游。",
+  "interaction": "点击进入漫游 · WASD 移动 · 鼠标环顾 · Shift 缓步 · Ctrl/Q 蹲伏 · C 切换电影巡游 · M 静音 · Esc 释放鼠标",
+  "tags": [
+    "Three.js",
+    "全局光照烘焙",
+    "three-mesh-bvh",
+    "第一人称漫游",
+    "HDR 电影管线",
+    "程序化建模"
+  ],
+  "highlights": [
+    "全场景纯代码确定性生成：皱褶被褥、莫兰迪双层窗帘、梳妆台、绿植与窗外晨景",
+    "离线路径追踪（Portal NEE + MIS）预烘焙 7.9 MB 逐顶点 GI 与方向梯度",
+    "室内盒投影反射探针（CubeCamera + PMREM）驱动镜面与玻璃二次互反射",
+    "6 级 Bloom + 接触 AO + Uchimura Filmic 色调映射，搭配环境鸟鸣与钢琴曲"
+  ],
+  "scale": "7:02 · GI",
+  "order": 4,
+  "featured": false,
+  "palette": {
+    "bg": "#efe7dc",
+    "primary": "#5a8f7b",
+    "secondary": "#d69e9e",
+    "sand": "#e7d8c5",
+    "cliff": "#7c6e62"
+  }
+}

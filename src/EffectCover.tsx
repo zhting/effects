@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react'
 import type { EffectItem } from './effects.ts'
 import { DayanPagodaCover } from './DayanPagodaCover.tsx'
+import { MorningBedroomCover } from './MorningBedroomCover.tsx'
 
 interface Props {
   effect: EffectItem
@@ -292,6 +293,16 @@ export function EffectCover({ effect }: Props) {
           }}
         >
           <DayanPagodaCover />
+          <div className="diorama__cursor-ripple" />
+        </div>
+      ) : effect.slug === 'morning-bedroom' ? (
+        <div
+          className="diorama"
+          style={{
+            transform: `perspective(800px) rotateX(${tiltY.toFixed(2)}deg) rotateY(${tiltX.toFixed(2)}deg)`,
+          }}
+        >
+          <MorningBedroomCover />
           <div className="diorama__cursor-ripple" />
         </div>
       ) : (
