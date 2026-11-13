@@ -391,6 +391,87 @@
     .tour-hint{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px);font-size:11.5px}
     .tour-bottom{bottom:max(10px,env(safe-area-inset-bottom))}
   }
+  /* ---------- 像素地图 ---------- */
+  .intro .actions button.pixbtn{background:#fbf3dc;border-color:#2b2118;color:#2b2118;border-radius:4px;box-shadow:0 3px 0 rgba(43,33,24,.3)}
+  .intro .actions button.pixbtn:hover{background:#fff8e6}
+  .intro .actions button.pixbtn svg{shape-rendering:crispEdges}
+  body.pixmode .intro, body.pixmode .compass, body.pixmode .tools, body.pixmode .dock, body.pixmode .xpanel, body.pixmode .dpanel, body.pixmode #labels, body.pixmode .toast, body.pixmode .zenexit{display:none}
+  body.pixmode #gl{image-rendering:pixelated;cursor:default}
+  .pix{position:fixed;inset:0;z-index:4;color:#2b2118;--px-ink:#2b2118;--px-paper:#fbf3dc;--px-red:#b8432f;--px-sh:rgba(43,33,24,.3)}
+  .pix[hidden]{display:none}
+  .pix-surface{position:absolute;inset:0;cursor:grab;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent}
+  .pix-surface.drag{cursor:grabbing}
+  .pix-fade{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;opacity:0}
+  .pix-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  /* 像素描边：四个只朝一个方向偏移的硬阴影拼成边框，四角自然留出一个缺口 */
+  .pxbox{background:var(--px-paper);box-shadow:0 -3px var(--px-ink),0 3px var(--px-ink),-3px 0 var(--px-ink),3px 0 var(--px-ink),0 7px var(--px-sh),-3px 4px var(--px-sh),3px 4px var(--px-sh)}
+  .pxl{position:absolute;left:0;top:0;margin-top:-9px;padding:3px 6px 4px;font-size:12px;font-weight:700;line-height:1.15;letter-spacing:.04em;white-space:nowrap;color:var(--px-ink);background:var(--px-paper);visibility:hidden;
+    box-shadow:0 -2px var(--px-ink),0 2px var(--px-ink),-2px 0 var(--px-ink),2px 0 var(--px-ink),0 5px var(--px-sh)}
+  .pxl::after{content:"";position:absolute;left:50%;top:calc(100% + 2px);width:10px;height:6px;margin-left:-5px;background:var(--px-ink);
+    clip-path:polygon(0 0,10px 0,10px 2px,8px 2px,8px 4px,6px 4px,6px 6px,4px 6px,4px 4px,2px 4px,2px 2px,0 2px)}
+  .pxl.major{font-size:14px;padding:4px 8px 5px;background:var(--px-red);color:#fff6e0;letter-spacing:.12em}
+  .pxl.flat{margin-top:-2px;font-size:11.5px;font-weight:600;background:rgba(251,243,220,.92)}
+  .pxl.flat::after{display:none}
+  .pxl.area{margin-top:0;font-size:13px;padding:4px 9px 5px;letter-spacing:.1em;background:rgba(43,33,24,.84);color:var(--px-paper);box-shadow:0 -2px var(--px-paper),0 2px var(--px-paper),-2px 0 var(--px-paper),2px 0 var(--px-paper),0 5px var(--px-sh)}
+  .pxl.area::after{display:none}
+  .pix-title{position:absolute;left:max(19px,env(safe-area-inset-left));top:max(19px,env(safe-area-inset-top));max-width:310px;padding:10px 13px 11px;pointer-events:none}
+  .pix-title h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.08em;line-height:1.2}
+  .pix-title h2 b{color:var(--px-red)}
+  .pix-sub{margin:4px 0 0;font-size:12px;font-weight:600;color:#6c5a45}
+  .pix-help{margin:6px 0 0;padding-top:6px;border-top:2px dashed rgba(43,33,24,.28);font-size:12px;line-height:1.5}
+  .pix-tools{position:absolute;right:max(19px,env(safe-area-inset-right));top:max(19px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-end;gap:16px}
+  .pix-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .pxbtn{appearance:none;-webkit-appearance:none;margin:0;border:0;border-radius:0;width:40px;height:40px;min-height:0;padding:0;display:grid;place-items:center;font:inherit;font-size:14px;font-weight:800;letter-spacing:.06em;cursor:pointer;
+    color:var(--px-ink);background:var(--px-paper);box-shadow:0 -3px var(--px-ink),0 3px var(--px-ink),-3px 0 var(--px-ink),3px 0 var(--px-ink),0 7px var(--px-sh),inset -3px -3px rgba(43,33,24,.14),inset 3px 3px #fffdf4}
+  .pxbtn svg{width:18px;height:18px;display:block;shape-rendering:crispEdges}
+  .pxbtn:hover{background:#fffaea}
+  .pxbtn:active{transform:translateY(3px);box-shadow:0 -3px var(--px-ink),0 3px var(--px-ink),-3px 0 var(--px-ink),3px 0 var(--px-ink),inset 3px 3px rgba(43,33,24,.14)}
+  .pxbtn:focus-visible{outline:3px solid var(--px-red);outline-offset:5px}
+  .pxbtn:disabled{cursor:default;opacity:.5;color:var(--px-ink);transform:none}
+  .pxbtn:disabled:hover{background:var(--px-paper)}
+  .pxbtn.pxexit{width:auto;padding:0 13px;color:#fff6e0;background:var(--px-red);box-shadow:0 -3px var(--px-ink),0 3px var(--px-ink),-3px 0 var(--px-ink),3px 0 var(--px-ink),0 7px var(--px-sh),inset -3px -3px rgba(0,0,0,.18),inset 3px 3px rgba(255,255,255,.22)}
+  .pxbtn.pxexit:hover{background:#c64d37}
+  .pix-lvl{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--px-paper);background:var(--px-ink);padding:2px 5px;line-height:1.2}
+  .pix-foot{position:absolute;left:max(19px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;pointer-events:none}
+  .pix-scale{display:flex;align-items:center;gap:8px;padding:7px 10px 7px;font-size:12px;font-weight:800}
+  .pix-scale i{display:block;height:6px;min-width:20px;background:repeating-linear-gradient(90deg,var(--px-ink) 0 50%,var(--px-paper) 50% 100%);box-shadow:0 -2px var(--px-ink),0 2px var(--px-ink),-2px 0 var(--px-ink),2px 0 var(--px-ink)}
+  .pix-cbox{padding:4px 8px 3px}
+  .pix-comp{width:70px;height:40px;display:block;overflow:visible;shape-rendering:crispEdges}
+  .pix-comp line{stroke:var(--px-ink);stroke-width:3}
+  .pix-comp text{display:none;font-size:11px;font-weight:800;fill:var(--px-red);font-family:var(--sans)}
+  .pix-comp[data-rot="0"] .a0, .pix-comp[data-rot="1"] .a1, .pix-comp[data-rot="2"] .a2, .pix-comp[data-rot="3"] .a3{stroke:var(--px-red);stroke-width:4}
+  .pix-comp[data-rot="0"] .t0, .pix-comp[data-rot="1"] .t1, .pix-comp[data-rot="2"] .t2, .pix-comp[data-rot="3"] .t3{display:inline}
+  .pix-m,.pix-t{display:none}
+  @media (max-width:640px){.pix-m{display:inline}}
+  @media (hover:none) and (pointer:coarse){.pix-k{display:none}.pix-t{display:inline}}
+  .pix-note{margin:5px 0 0;font-size:11px;line-height:1.5;color:#7a6852}
+  .pix-env{position:absolute;right:max(19px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:5px 6px}
+  .pix-seg{display:flex;gap:3px}
+  .pix-seg button{appearance:none;-webkit-appearance:none;margin:0;border:0;border-radius:0;min-height:0;height:32px;padding:0 8px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--px-ink);background:transparent;cursor:pointer;white-space:nowrap}
+  .pix-seg button svg{width:16px;height:16px;display:block;flex:0 0 auto;shape-rendering:crispEdges}
+  .pix-seg button:hover{background:rgba(43,33,24,.09)}
+  .pix-seg button[aria-checked="true"]{background:var(--px-red);color:#fff6e0;box-shadow:inset 0 -3px rgba(0,0,0,.22)}
+  .pix-seg button:focus-visible{outline:3px solid var(--px-red);outline-offset:2px}
+  .pix-sep{width:3px;height:26px;background:repeating-linear-gradient(var(--px-ink) 0 3px,transparent 3px 6px);opacity:.45}
+  .pix-seg .wl{display:none}
+  @media (min-width:1180px){.pix-seg .wl{display:inline}}
+  @media (max-width:640px){
+    .pix-title{left:14px;top:max(14px,env(safe-area-inset-top));right:104px;max-width:none;padding:8px 10px 9px}
+    .pix-title h2{font-size:15px}
+    .pix-sub{font-size:11px;margin-top:2px}
+    .pix-help{font-size:11px;margin-top:5px;padding-top:5px}
+    .pix-tools{right:14px;top:max(14px,env(safe-area-inset-top));gap:14px}
+    .pix-col{gap:9px}
+    .pxbtn{width:38px;height:38px}
+    .pxbtn.pxexit{padding:0 9px;font-size:13px;height:38px}
+    .pix-foot{left:14px;bottom:max(16px,env(safe-area-inset-bottom));gap:12px}
+    .pix-note{display:none}
+    .pix-env{left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));justify-content:space-between;gap:4px;padding:4px}
+    .pix-seg{gap:2px}
+    .pix-seg button{height:34px;padding:0 7px}
+    .pix-sep{height:24px}
+    .pix-foot{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 58px)}
+  }
 </style>
 </head>
 <body>
@@ -414,8 +495,9 @@
   <div class="actions">
     <button id="btnDemo" type="button" title="自动运镜 + 语音解说：大雁塔的由来、建造过程与建筑特点"><svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z" fill="currentColor"/></svg><span class="al">讲解演示</span><span class="as">讲解</span> <small>约 5 分钟</small></button>
     <button id="btnTour" type="button" class="tourbtn" title="第一人称自动游览：从南广场拾级而上，穿过券洞，沿木梯登上七层，凭门远眺"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h3v-3h3V8h3V5h3V2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="al">登塔游览</span><span class="as">登塔</span> <small>约 5 分钟</small></button>
+    <button id="btnPix" type="button" class="pixbtn" title="把大雁塔周边画成等轴像素风地图：拖动平移、缩放、按 90° 转向"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 15 4.5 8 8 1 4.5Z" fill="currentColor"/><path d="M1 6v5.6L7.2 15V9.3ZM8.8 9.3V15L15 11.6V6Z" fill="currentColor" opacity=".5"/></svg><span class="al">像素地图</span><span class="as">像素</span></button>
   </div>
-  <p class="note">镜头始终围绕观察中心、保持在地面上方，最近距离位于全部建筑的包围范围之外；「塔身细节」改为绕塔观察，可拉近到 36 m，再用长焦放大。「登塔游览」以第一人称沿预设路线自动行进，可拖动环顾。键盘：方向键旋转，＋／－ 缩放，Home 复位，H 隐藏界面。「讲解演示」使用固定录音，章节、镜头与字幕随录音推进；「性能版」适合低配电脑；「光追静帧」用显卡做路径追踪。院外的城市街区、道路与车辆为示意；夜景中月亮的方位按当晚实际，高度与大小为示意。</p>
+  <p class="note">镜头始终围绕观察中心、保持在地面上方，最近距离位于全部建筑的包围范围之外；「塔身细节」改为绕塔观察，可拉近到 36 m，再用长焦放大。「登塔游览」以第一人称沿预设路线自动行进，可拖动环顾。键盘：方向键旋转，＋／－ 缩放，Home 复位，H 隐藏界面。「讲解演示」使用固定录音，章节、镜头与字幕随录音推进；「性能版」适合低配电脑；「光追静帧」用显卡做路径追踪。「像素地图」可平移、缩放、按 90° 转向，并同步切换天气与昼夜。院外的城市街区、道路与车辆为示意；夜景中月亮的方位按当晚实际，高度与大小为示意。</p>
 </header>
 
 <div class="compass card" aria-hidden="true">
@@ -542,6 +624,54 @@
       <div class="demo-prog" id="tourProg" aria-hidden="true"></div>
       <button id="tourSpeed" type="button" title="行进速度" aria-label="行进速度 1 倍">1×</button>
       <button id="tourExit" type="button" title="退出游览（Esc）">退出</button>
+    </div>
+  </div>
+</div>
+<div class="pix" id="pix" hidden>
+  <div class="pix-surface" id="pixSurface" tabindex="-1" role="application" aria-label="大雁塔周边像素地图：拖动平移，滚轮或双指缩放，Q、E 键旋转，Esc 返回三维"></div>
+  <canvas class="pix-fade" id="pixFade" aria-hidden="true"></canvas>
+  <div class="pix-labels" id="pixLabels" aria-hidden="true"></div>
+  <header class="pix-title pxbox">
+    <h2>大雁塔 · <b>像素地图</b></h2>
+    <p class="pix-sub">等轴像素风 · 由三维模型实时绘制<span class="pix-m"> · 院外街区为示意</span></p>
+    <p class="pix-help"><span class="pix-k">拖动平移 · 滚轮或双击缩放 · Q / E 旋转 · N 昼夜 · Esc 返回</span><span class="pix-t">单指拖动平移 · 双指缩放 · 右侧按钮转向</span></p>
+    <p class="pix-note">塔与寺院为简化模型；院外街区、道路与车辆为示意。天气与时间和三维场景同步。</p>
+  </header>
+  <div class="pix-tools" role="toolbar" aria-label="像素地图控制">
+    <button id="pixExit" class="pxbtn pxexit" type="button" title="返回三维院落（Esc）">返回 3D</button>
+    <div class="pix-col">
+      <button id="pixIn" class="pxbtn" type="button" aria-label="放大" title="放大（＋）"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v4h4v2H7v4H5V7H1V5h4z" fill="currentColor"/></svg></button>
+      <span class="pix-lvl" id="pixLvl" aria-hidden="true"></span>
+      <button id="pixOut" class="pxbtn" type="button" aria-label="缩小" title="缩小（－）"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 5h10v2H1z" fill="currentColor"/></svg></button>
+    </div>
+    <div class="pix-col">
+      <button id="pixRotL" class="pxbtn" type="button" aria-label="向左转 90°" title="向左转 90°（Q）"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1 0 4l4 3V5h5v4H5v2h6V3H4z" fill="currentColor"/></svg></button>
+      <button id="pixRotR" class="pxbtn" type="button" aria-label="向右转 90°" title="向右转 90°（E）"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1l4 3-4 3V5H3v4h4v2H1V3h7z" fill="currentColor"/></svg></button>
+      <button id="pixHome" class="pxbtn" type="button" aria-label="回到大雁塔" title="回到大雁塔（Home）"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 0h2v1H5zM4 1h4v2H4zM3 3h6v1H3zM4 4h4v2H4zM3 6h6v1H3zM4 7h4v2H4zM2 9h8v1H2zM1 10h10v2H1z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="pix-foot">
+    <div class="pix-scale pxbox"><i id="pixScaleBar"></i><span id="pixScaleTxt"></span></div>
+    <div class="pix-cbox pxbox"><svg class="pix-comp" id="pixCompass" data-rot="0" viewBox="0 0 78 44" aria-hidden="true">
+      <line class="a0" x1="39" y1="22" x2="63" y2="10"/><line class="a1" x1="39" y1="22" x2="63" y2="34"/><line class="a2" x1="39" y1="22" x2="15" y2="34"/><line class="a3" x1="39" y1="22" x2="15" y2="10"/>
+      <rect x="36" y="19" width="6" height="6" fill="#fbf3dc" stroke="#2b2118" stroke-width="2"/>
+      <text class="t0" x="66" y="10">北</text><text class="t1" x="66" y="40">北</text><text class="t2" x="1" y="40">北</text><text class="t3" x="1" y="10">北</text>
+    </svg></div>
+  </div>
+  <div class="pix-env pxbox" id="pixEnv" role="group" aria-label="天气与时间（与三维场景同步）">
+    <div class="pix-seg" role="radiogroup" aria-label="天气">
+      <button type="button" role="radio" data-wx="clear" aria-checked="true" aria-label="晴" title="晴"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 4h4v4H4zM5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM1 1h2v2H1zM9 1h2v2H9zM1 9h2v2H1zM9 9h2v2H9z" fill="currentColor"/></svg><span class="wl">晴</span></button>
+      <button type="button" role="radio" data-wx="cloudy" aria-checked="false" aria-label="多云" title="多云"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 0h3v3H8z" fill="currentColor" opacity=".6"/><path d="M2 6h2V5h4v1h1v1h2v1h1v3H0V8h1V7h1z" fill="currentColor"/></svg><span class="wl">多云</span></button>
+      <button type="button" role="radio" data-wx="overcast" aria-checked="false" aria-label="阴" title="阴"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3h3V2h4v1h1v1h1v6H0V6h1V5h1V4h1z" fill="currentColor"/></svg><span class="wl">阴</span></button>
+      <button type="button" role="radio" data-wx="fog" aria-checked="false" aria-label="雾" title="雾"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M0 2h12v2H0zM2 6h10v2H2zM0 10h9v2H0z" fill="currentColor"/></svg><span class="wl">雾</span></button>
+      <button type="button" role="radio" data-wx="rain" aria-checked="false" aria-label="雨" title="雨"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h3V0h4v1h1v1h1v4H0V3h1V2h2z" fill="currentColor"/><path d="M2 8h1v2H2zM5 9h1v2H5zM8 8h1v2H8zM10 10h1v2h-1z" fill="currentColor"/></svg><span class="wl">雨</span></button>
+      <button type="button" role="radio" data-wx="snow" aria-checked="false" aria-label="雪" title="雪"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h3V0h4v1h1v1h1v4H0V3h1V2h2z" fill="currentColor"/><path d="M1 8h2v2H1zM5 10h2v2H5zM9 8h2v2H9z" fill="currentColor"/></svg><span class="wl">雪</span></button>
+    </div>
+    <span class="pix-sep" aria-hidden="true"></span>
+    <div class="pix-seg" role="radiogroup" aria-label="时间">
+      <button type="button" role="radio" data-tod="day" aria-checked="true" title="白天（15:00）">白天</button>
+      <button type="button" role="radio" data-tod="dusk" aria-checked="false" title="黄昏（日落前）">黄昏</button>
+      <button type="button" role="radio" data-tod="night" aria-checked="false" title="夜晚（20:30，快捷键 N）">夜晚</button>
     </div>
   </div>
 </div>
@@ -11980,7 +12110,7 @@ function buildTreeGroup(list, protos, withBlob, projected) {
   for (const { kind, proto, items } of byProto.values()) {
     const S = TREE_SPECS[kind];
     const lm = new T.InstancedMesh(proto.leaves, M.leaf, items.length), bm = new T.InstancedMesh(proto.bark, M[S.bark], items.length);
-    lm.userData.matKey = 'leaf'; bm.userData.matKey = S.bark;
+    lm.userData.matKey = 'leaf'; bm.userData.matKey = S.bark; lm.userData.kind = kind;   // 像素树冠沿用树种
     const rr = rng32(items.length * 131 + kind.length);
     items.forEach((t, i) => {
       const k = t.h / S.H;
@@ -14129,7 +14259,7 @@ function bindUI() {
     canvas.classList.toggle('hovering', !!pickPart(e.clientX, e.clientY));
   });
   canvas.addEventListener('keydown', (e) => {
-    if (DEMO.on || TOUR.on) return;
+    if (DEMO.on || TOUR.on || PIX.on) return;
     const step = 6 * DEG;
     const s = currentSph();
     let used = true;
@@ -14178,6 +14308,8 @@ function loop(now) {
 // 推进一帧：过渡动画、相机阻尼、天气，再按需渲染；返回本帧是否重绘
 function tick(dt, force) {
   simTime += dt;
+  if (PIX.on) return pixTick(dt);
+  if (PIX.pending) pixCheckPending();
   let busy = false;
   if (resizeRenderer()) { needRender = true; updateViewOffset(false); }
   busy = stepViewOffset(dt) || busy;
@@ -14261,6 +14393,7 @@ function start() {
     bindDemoUI();
     bindTourUI();
     bindIntroUI();
+    pixBindUI();
     // 性能版默认开启（低资源要求优先），本机明确关闭过（存值 '0'）才以完整画质启动；
     // 截帧 / 录制模式保持完整画质，仍可用 ?perf 强制开启。两种分支都经 applyPerf 同步开关 UI。
     if (!CAPTURE) {
@@ -14296,6 +14429,7 @@ function start() {
     zen: (on) => setZen(on), perf: (on) => (on === undefined ? PERF.on : applyPerf(!!on, false)),
     demo: () => demoApi(),
     tour: () => tourApi(),
+    pix: () => pixApi(),
     _wx: WXU, _hz: horizonColor, _fog: () => scene.fog.color.toArray(),
     stats: STATS, treeStats: TREE_STATS, cityStats: CITY_STATS, cityBoxes: () => CITY_BOXES,
     pt: () => ({ on: PT.on, ready: PT.ready, building: PT.building, supported: PT.supported, samples: PT.tracer ? PT.tracer.samples : 0, target: PT.target, buildMs: PT.buildMs, error: PT.error || null }),
@@ -14582,6 +14716,7 @@ function bindModesUI() {
     if (/INPUT|SELECT|TEXTAREA/.test(tag) && e.key !== 'Escape') return;
     if (DEMO.on || DEMO.dialog) { demoKey(e); return; }
     if (TOUR.on) { tourKey(e); return; }
+    if (PIX.on) { pixKey(e); return; }
     if (e.key === 'Escape' && document.body.classList.contains('zen')) { setZen(false); e.preventDefault(); return; }
     if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey) { setZen(!document.body.classList.contains('zen')); e.preventDefault(); }
   });
@@ -16707,6 +16842,1060 @@ function tourApi() {
     inside: () => TOUR.inside, expo: () => renderer.toneMappingExposure,
   };
 }
+
+/* three.js r186 BufferGeometryUtils.mergeVertices | MIT License */
+function pixMergeVertices( geometry, tolerance = 1e-4 ) {
+
+	tolerance = Math.max( tolerance, Number.EPSILON );
+
+	// Generate an index buffer if the geometry doesn't have one, or optimize it
+	// if it's already available.
+	const hashToIndex = {};
+	const indices = geometry.getIndex();
+	const positions = geometry.getAttribute( 'position' );
+	const vertexCount = indices ? indices.count : positions.count;
+
+	// next value for triangle indices
+	let nextIndex = 0;
+
+	// attributes and new attribute arrays
+	const attributeNames = Object.keys( geometry.attributes );
+	const tmpAttributes = {};
+	const tmpMorphAttributes = {};
+	const newIndices = [];
+	const getters = [ 'getX', 'getY', 'getZ', 'getW' ];
+	const setters = [ 'setX', 'setY', 'setZ', 'setW' ];
+
+	// Initialize the arrays, allocating space conservatively. Extra
+	// space will be trimmed in the last step.
+	for ( let i = 0, l = attributeNames.length; i < l; i ++ ) {
+
+		const name = attributeNames[ i ];
+		const attr = geometry.attributes[ name ];
+
+		tmpAttributes[ name ] = new attr.constructor(
+			new attr.array.constructor( attr.count * attr.itemSize ),
+			attr.itemSize,
+			attr.normalized
+		);
+
+		const morphAttributes = geometry.morphAttributes[ name ];
+		if ( morphAttributes ) {
+
+			if ( ! tmpMorphAttributes[ name ] ) tmpMorphAttributes[ name ] = [];
+			morphAttributes.forEach( ( morphAttr, i ) => {
+
+				const array = new morphAttr.array.constructor( morphAttr.count * morphAttr.itemSize );
+				tmpMorphAttributes[ name ][ i ] = new morphAttr.constructor( array, morphAttr.itemSize, morphAttr.normalized );
+
+			} );
+
+		}
+
+	}
+
+	// convert the error tolerance to an amount of decimal places to truncate to
+	const halfTolerance = tolerance * 0.5;
+	const exponent = Math.log10( 1 / tolerance );
+	const hashMultiplier = Math.pow( 10, exponent );
+	const hashAdditive = halfTolerance * hashMultiplier;
+	for ( let i = 0; i < vertexCount; i ++ ) {
+
+		const index = indices ? indices.getX( i ) : i;
+
+		// Generate a hash for the vertex attributes at the current index 'i'
+		let hash = '';
+		for ( let j = 0, l = attributeNames.length; j < l; j ++ ) {
+
+			const name = attributeNames[ j ];
+			const attribute = geometry.getAttribute( name );
+			const itemSize = attribute.itemSize;
+
+			for ( let k = 0; k < itemSize; k ++ ) {
+
+				// Math.trunc() preserves the full Number range, ~~ would wrap to int32
+				hash += `${ Math.trunc( attribute[ getters[ k ] ]( index ) * hashMultiplier + hashAdditive ) },`;
+
+			}
+
+		}
+
+		// Add another reference to the vertex if it's already
+		// used by another index
+		if ( hash in hashToIndex ) {
+
+			newIndices.push( hashToIndex[ hash ] );
+
+		} else {
+
+			// copy data to the new index in the temporary attributes
+			for ( let j = 0, l = attributeNames.length; j < l; j ++ ) {
+
+				const name = attributeNames[ j ];
+				const attribute = geometry.getAttribute( name );
+				const morphAttributes = geometry.morphAttributes[ name ];
+				const itemSize = attribute.itemSize;
+				const newArray = tmpAttributes[ name ];
+				const newMorphArrays = tmpMorphAttributes[ name ];
+
+				for ( let k = 0; k < itemSize; k ++ ) {
+
+					const getterFunc = getters[ k ];
+					const setterFunc = setters[ k ];
+					newArray[ setterFunc ]( nextIndex, attribute[ getterFunc ]( index ) );
+
+					if ( morphAttributes ) {
+
+						for ( let m = 0, ml = morphAttributes.length; m < ml; m ++ ) {
+
+							newMorphArrays[ m ][ setterFunc ]( nextIndex, morphAttributes[ m ][ getterFunc ]( index ) );
+
+						}
+
+					}
+
+				}
+
+			}
+
+			hashToIndex[ hash ] = nextIndex;
+			newIndices.push( nextIndex );
+			nextIndex ++;
+
+		}
+
+	}
+
+	// generate result BufferGeometry
+	const result = geometry.clone();
+	for ( const name in geometry.attributes ) {
+
+		const tmpAttribute = tmpAttributes[ name ];
+
+		result.setAttribute( name, new tmpAttribute.constructor(
+			tmpAttribute.array.slice( 0, nextIndex * tmpAttribute.itemSize ),
+			tmpAttribute.itemSize,
+			tmpAttribute.normalized,
+		) );
+
+		if ( ! ( name in tmpMorphAttributes ) ) continue;
+
+		for ( let j = 0; j < tmpMorphAttributes[ name ].length; j ++ ) {
+
+			const tmpMorphAttribute = tmpMorphAttributes[ name ][ j ];
+
+			result.morphAttributes[ name ][ j ] = new tmpMorphAttribute.constructor(
+				tmpMorphAttribute.array.slice( 0, nextIndex * tmpMorphAttribute.itemSize ),
+				tmpMorphAttribute.itemSize,
+				tmpMorphAttribute.normalized,
+			);
+
+		}
+
+	}
+
+	// indices
+
+	result.setIndex( newIndices );
+
+	return result;
+
+}
+
+// ==== app_59_pixmap.js ====
+/* =====================================================================
+ * 像素地图：大雁塔周边的等轴像素风地图
+ *
+ * 画风参考 tinygyn.com / isometric.nyc / tiny.london。原作的流程是：写实 3D 城市瓦片 →
+ * 等轴正交渲染 → AI 图像模型逐块“重绘”成像素画 → 切成瓦片金字塔在浏览器里缩放浏览。
+ * 这里不用 AI，而是直接在 GPU 上把现有三维场景实时“画”成像素画：
+ *   · 2:1 等轴正交相机（俯角 30°、45° 方位，可按 90° 转向）；低分辨率渲染后按整数倍放大，
+ *     相机吸附在像素网格上，平移时画面逐像素稳定、不闪烁，余下的不足一像素用屏幕像素偏移补齐；
+ *   · 平涂色板 + 顶 / 左 / 右三面分级明暗，暗部偏冷、亮部偏暖，渐变处用 Bayer 有序抖动；
+ *   · 自建一张日照深度图，投出硬边像素阴影（边缘抖动）；
+ *   · 立面窗格、屋瓦条纹、草地斑点、铺地格线等程序纹样；树改成像素树冠，深秋有银杏转黄；
+ *   · 后处理：按深度二阶差找轮廓，给近侧像素加深色描边，屋檐前沿与外墙角提亮；
+ *     水面波光、岸边白浪，地图外缘铺一圈像素云海并在地面投下云影。
+ * ===================================================================== */
+const PIX_EL = 30 * DEG;            // 俯角 30°：地面上的 45° 斜线在屏幕上正好是 2:1 的像素阶梯
+const PIX_LV = [                    // P：每个画面像素占几个屏幕（CSS）像素；g：沿世界 x 走 1 m 前进几个画面像素
+  { P: 4, g: 2 }, { P: 3, g: 2 }, { P: 2, g: 2 }, { P: 3, g: 1 }, { P: 2, g: 1 }, { P: 3, g: 0.5 }, { P: 2, g: 0.5 }, { P: 2, g: 0.25 },
+];
+const PIX_ISLE = [100, 250, 1250, 1250];    // 无云的“岛”：中心 x、z 与半宽、半深（m）；岛外是云海
+const PIX_PAN = [-1000, -900, 1200, 1350]; // 观察中心可移动的范围 x0, z0, x1, z1
+const PIX_HC = 190, PIX_DIST = 3000, PIX_NEAR = 10, PIX_FAR = 9000, PIX_SHRES = 2048;
+// 色板（sRGB）：[颜色, 纹样, 标志]。纹样见片元着色器；标志：4 水面，8 树冠，16 地面铺装（不描边、不投影）
+const PIX_MAT = {
+  ground: [0xa9b07a, 6, 16], asphalt: [0x676c76, 9, 16], paving: [0xc9c0ae, 8, 16], path: [0xddd1b4, 8, 16],
+  grass: [0x84ad52, 6, 16], water: [0x3b86b6, 7, 4 | 16], mark: [0xf3f1e9, 0, 16], markY: [0xeab948, 0, 16],
+  stone: [0xd8d1c1, 0, 0], marble: [0xeeeae0, 0, 0], brick: [0xcba778, 11, 0], brickIn: [0xb59f84, 0, 0], brickGray: [0x9b978f, 0, 0],
+  plaster: [0xa9452f, 0, 0], tile: [0x5a6371, 5, 0], ridge: [0x3c424c, 0, 0], eave: [0x355c57, 0, 0],
+  column: [0xae3c2b, 0, 0], lattice: [0x8d3c29, 0, 0], paint: [0xffffff, 0, 0], wood: [0x9c6b3e, 0, 0],
+  glaze: [0x917238, 0, 0], bronze: [0x705c3e, 0, 0], bell: [0x826d44, 0, 0], gold: [0xebbf4f, 0, 0],
+  stele: [0x4b4a47, 0, 0], lintelHall: [0x3f8279, 0, 0], lintel: [0x3f8279, 0, 0], dark: [0x2b231d, 0, 0],
+  facadeRes: [0xe8e0d2, 1, 0], facadeOffice: [0xccc6bc, 2, 0], facadeGlass: [0x6c98bf, 3, 0], tangWall: [0xf1e4c7, 4, 0],
+  roofFlat: [0xb4afa6, 12, 0], car: [0xffffff, 14, 0], bark: [0x6f4b31, 0, 0], barkPine: [0x5d402c, 0, 0], tree: [0xffffff, 10, 8],
+  glow: [0xffd480, 15, 16], lampHead: [0xfff0c2, 16, 16], red: [0xff3b2b, 17, 16],
+};
+const PIX_TREE = { sophora: 0x6ea347, broad: 0x5b9643, ginkgo: 0x9fc04a, pine: 0x3f7653, cypress: 0x3b6b4a };
+const PIX_AUTUMN = { sophora: [0.14, 0xb9bb4c], broad: [0.22, 0xd39c3e], ginkgo: [0.55, 0xe7c443] };   // 深秋：一部分树叶转黄
+const PIX = {
+  on: false, pending: false, built: false, visited: false,
+  rot: 0, lvl: 4, cx: 0, cz: -70, vx: 0, vz: 0, drag: false, env: { wx: 'clear', tod: 'day' }, envP: null, glows: [], lampGrp: null,
+  dirty: true, sig: '', t: 0, lastPost: 0, view: null, shV: null, fadeGo: null,
+  swap: [], nonCast: [], mats: new Map(), rev: new Map(),
+  U: null, rt: null, sh: null, cam: null, shCam: null, post: null, postScene: null, postCam: null, depthMat: null, treeGrp: null,
+  lbl: [], el: {}, ptr: new Map(), pinch: null, wheel: 0, wheelT: 0, clear: null,
+};
+const _pxV2 = new T.Vector2(), _pxV2b = new T.Vector2(), _pxV3 = new T.Vector3();
+
+/* ---------- 着色器 ---------- */
+const PIX_VS = `
+#include <common>
+#include <color_pars_vertex>
+uniform float uVS;
+varying vec3 vWP; varying vec3 vWN; varying vec3 vLoc;
+void main() {
+  #include <color_vertex>
+  vLoc = position;
+  vec4 wp = vec4(position * uVS, 1.0); vec3 nr = normal;
+#ifdef USE_INSTANCING
+  wp = instanceMatrix * wp; nr = mat3(instanceMatrix) * nr;
+#endif
+  wp = modelMatrix * wp;
+  vWP = wp.xyz; vWN = normalize(mat3(modelMatrix) * nr);
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}`;
+const PIX_GLSL_COMMON = `
+const float BY[16] = float[16](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
+float bay(vec2 p) { vec2 q = mod(floor(p), 4.0); return (BY[int(q.x) + int(q.y) * 4] + 0.5) / 16.0; }
+float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float h31(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fbm(vec2 p) { return 0.55 * vn(p) + 0.3 * vn(p * 2.03 + 7.1) + 0.15 * vn(p * 4.1 + 3.7); }
+`;
+// 纹样（uKind）：1 住宅窗格 2 办公带窗 3 玻璃幕墙 4 仿唐红柱直棂窗 5 屋瓦 6 草地 7 水面 8 铺地 9 路面 10 树冠 11 塔身砖
+//              12 平屋顶 14 车辆 15 轮廓灯带 16 灯头 17 航空障碍灯
+const PIX_FS = `
+#include <common>
+#include <color_pars_fragment>
+uniform vec3 uBase; uniform float uKind; uniform float uCls;
+uniform vec3 uSun; uniform vec3 uRgt; uniform float uG; uniform vec4 uWin; uniform vec2 uPxO;
+uniform sampler2D uShTex; uniform mat4 uShM; uniform float uShRes; uniform float uShBias; uniform float uShTx; uniform float uShOn;
+uniform vec3 uSunC; uniform vec3 uAmbC; uniform float uAmb; uniform float uDif; uniform float uNight; uniform float uWinOn;
+uniform float uLamp; uniform float uSnow; uniform float uWet; uniform float uDesat;
+uniform sampler2D uLampF; uniform sampler2D uLampC; uniform vec4 uLampFB; uniform vec4 uLampCB;
+varying vec3 vWP; varying vec3 vWN; varying vec3 vLoc;
+${PIX_GLSL_COMMON}
+float shadowAt(vec3 wp, vec3 n) {
+  vec4 sp = uShM * vec4(wp + n * uShTx * 1.5, 1.0);
+  vec3 s = sp.xyz * 0.5 + 0.5;
+  if (s.x <= 0.0 || s.y <= 0.0 || s.x >= 1.0 || s.y >= 1.0) return 1.0;
+  vec2 tc = s.xy * uShRes - 0.5, f = fract(tc);
+  ivec2 b = ivec2(floor(tc)), m = ivec2(int(uShRes) - 1);
+  ivec2 b0 = clamp(b, ivec2(0), m), b1 = clamp(b + 1, ivec2(0), m);
+  float z = s.z - uShBias;
+  float a = step(z, texelFetch(uShTex, b0, 0).r), c = step(z, texelFetch(uShTex, ivec2(b1.x, b0.y), 0).r);
+  float d = step(z, texelFetch(uShTex, ivec2(b0.x, b1.y), 0).r), e = step(z, texelFetch(uShTex, b1, 0).r);
+  return mix(mix(a, c, f.x), mix(d, e, f.x), f.y);
+}
+// 路灯照度（与三维夜景共用同一张地面照度图），离地越高越弱
+vec2 lampAt(vec3 p) {
+  vec2 c = (p.xz - uLampCB.xy) * uLampCB.zw;
+  vec2 e = (c.x > 0.0 && c.y > 0.0 && c.x < 1.0 && c.y < 1.0) ? texture(uLampC, c).rg : texture(uLampF, (p.xz - uLampFB.xy) * uLampFB.zw).rg;
+  return e * (1.0 - smoothstep(1.5, 10.0, p.y));
+}
+void main() {
+  vec3 n = normalize(vWN); if (!gl_FrontFacing) n = -n;
+  vec3 vc = vec3(1.0);
+#if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA )
+  vc = pow(max(vColor.rgb, vec3(0.0)), vec3(0.4545));       // 顶点色 / 实例色是线性值，转到 sRGB 再参与平涂
+#endif
+  int kd = int(uKind + 0.5);
+  float fc = n.y > 0.55 ? 0.0 : (n.y < -0.55 ? 3.0 : (dot(n, uRgt) < 0.0 ? 1.0 : 2.0));
+  vec2 pp = gl_FragCoord.xy - 0.5 + uPxO;                // 抖动图案锁定在世界像素网格上
+  float b1 = bay(pp), b2 = bay(pp + vec2(2.0, 1.0));
+  if (kd >= 15) {                                        // 自发光：轮廓灯带、灯头、航空障碍灯
+    vec3 e = uBase * vc;
+    if (kd == 17) e *= 0.7 + 0.3 * step(0.5, fract(vWP.x * 0.01 + vWP.z * 0.013));
+    gl_FragColor = vec4(e, (fc + uCls) / 255.0); return;
+  }
+  float lum = max((vc.r + vc.g + vc.b) / 3.0, 0.002);
+  vec3 base = uBase * (vc / lum);                        // 色相随顶点色，明暗交给分级
+  float k = lum;
+  vec3 emi = vec3(0.0);
+  if (kd == 14) k = max(k, 0.3);                         // 深色车辆也保留一点明暗
+  float g = uG;
+  bool wall = abs(n.y) < 0.3;
+  float s = abs(n.x) > abs(n.z) ? vWP.z : vWP.x;         // 沿墙（或沿檐口）方向的坐标
+  if (kd == 1 && wall) {                                 // 住宅：窗格；夜里一部分亮灯
+    float y = vWP.y - 0.9;
+    if (y > 0.0 && mod(s, uWin.x) < uWin.y && mod(y, uWin.z) < uWin.w) {
+      vec2 cid = vec2(floor(s / uWin.x), floor(y / uWin.z)) + floor(vWP.xz / 61.0) * 7.0;
+      float h = h21(cid), h2 = h21(cid + 31.7);
+      base = h > 0.84 ? vec3(0.64, 0.71, 0.79) : (h < 0.07 ? vec3(0.55, 0.49, 0.43) : vec3(0.34, 0.43, 0.56));
+      if (h2 < uWinOn) emi = (h > 0.78 ? vec3(0.82, 0.88, 0.98) : vec3(1.0, 0.8, 0.44)) * (0.82 + 0.18 * h21(cid + 5.3));
+    }
+  } else if (kd == 2 && wall) {                          // 办公：带形窗
+    float y = vWP.y - 1.0;
+    if (y > 0.0 && mod(y, uWin.z * 1.25) < uWin.w * 1.3) {
+      base = vec3(0.37, 0.46, 0.58); if (g >= 2.0 && mod(s, 1.5) < 0.5) base *= 0.84;
+      if (h21(vec2(floor(s / 7.0), floor(y / (uWin.z * 1.25))) + 9.1) < uWinOn * 1.1) emi = vec3(0.86, 0.92, 1.0) * 0.92;
+    }
+  } else if (kd == 3 && wall) {                          // 玻璃幕墙：层间线、竖梃、斜向反光
+    float band = mod(vWP.y, uWin.z * 1.25);
+    if (band < uWin.z * 0.3) base *= 0.72;
+    else {
+      if (g >= 1.0 && mod(s, uWin.x) < 1.0 / g) base *= 0.86;
+      if (h21(vec2(floor(s / 9.0), floor(vWP.y / (uWin.z * 1.25))) + 2.3) < uWinOn * 1.2) emi = vec3(0.78, 0.9, 1.0) * 0.88;
+    }
+    if (fract((s + vWP.y * 0.7) / 37.0) < 0.16) base *= 1.18;
+  } else if (kd == 4 && wall) {                          // 仿唐建筑：红柱、直棂窗
+    float sp = max(3.6, 4.0 / g), pw = max(0.5, 1.0 / g), y = mod(vWP.y - 0.6, 4.4);
+    if (mod(s + 0.25, sp) < pw) base = vec3(0.60, 0.24, 0.17);
+    else if (g >= 1.0 && y > 1.3 && y < 3.3) {
+      base = vec3(0.47, 0.21, 0.15);
+      bool bar = g >= 2.0 && mod(floor(s * g) + floor(vWP.y * g * 1.2247), 2.0) < 1.0;
+      if (bar) base = vec3(0.71, 0.42, 0.27);
+      if (h21(vec2(floor(s / sp), floor((vWP.y - 0.6) / 4.4)) + floor(vWP.xz / 40.0)) < uWinOn * 1.3) emi = bar ? vec3(1.0, 0.78, 0.42) : vec3(0.98, 0.56, 0.24);
+    }
+  } else if (kd == 5 && n.y > 0.2 && n.y < 0.97 && g >= 1.0) {   // 屋瓦：顺坡条纹
+    if (mod(s, 3.0 / g) < 1.0 / g) base *= 0.82;
+  } else if (kd == 6) {                                  // 草地 / 土地：斑点
+    float h = h21(floor(vWP.xz * g));
+    if (h > 0.9) base *= 0.88; else if (h < 0.05) base *= 1.08;
+  } else if (kd == 8 && g >= 1.0) {                      // 铺地：方格缝
+    vec2 m = mod(vWP.xz, 6.0 / g);
+    if (m.x < 1.0 / g || m.y < 1.0 / g) base *= 0.955;
+  } else if (kd == 9 || kd == 12) {                      // 路面 / 平屋顶：细碎斑点
+    float h = h21(floor(vWP.xz * g) + 3.7);
+    if (h > 0.93) base *= 0.93; else if (h < 0.04) base *= 1.05;
+  } else if (kd == 10) {                                 // 树冠：成簇的明暗
+    k *= 0.9 + 0.2 * h31(floor(vWP * (0.42 * max(g, 0.5))));
+  } else if (kd == 14 && uNight > 0.5) {                 // 夜里的车灯：车头白、车尾红
+    if (vLoc.x > 1.85) emi = vec3(1.0, 0.95, 0.78); else if (vLoc.x < -1.85) emi = vec3(0.95, 0.18, 0.12);
+  }
+  // 积雪：朝上的面盖雪（路面车轧过只剩一半，树冠上部斑驳）；雨天：地面变暗，铺地与路面有积水
+  bool snowy = false;
+  if (uSnow > 0.0 && kd != 7) {
+    float up = smoothstep(0.35, 0.8, n.y);
+    if (kd == 9) up *= 0.45;
+    if (kd == 10) up = step(0.4, n.y) * step(h31(floor(vWP * 1.3)), 0.72);
+    if (up * uSnow > b1) { base = vec3(0.95, 0.965, 1.0); snowy = true; emi = vec3(0.0); k *= 1.18; }
+  }
+  if (uWet > 0.0 && n.y > 0.6 && kd != 7 && !snowy) {
+    base *= mix(1.0, 0.8, uWet);
+    if ((kd == 8 || kd == 9 || kd == 12) && vn(vWP.xz / 7.0) > 0.64) base = mix(base, vec3(0.52, 0.58, 0.68), 0.7 * uWet);
+  }
+  // 光照：环境光 + 日光（或月光，带硬边投影）+ 路灯，按强度分级、按光色着色
+  float dif = max(dot(n, uSun), 0.0);
+  float lit = 1.0;
+  if (uShOn > 0.5 && dif > 0.0) lit = step(b1, shadowAt(vWP, n));
+  vec3 Lc = uAmbC * (uAmb + 0.04 * n.y) + uSunC * (uDif * dif * lit);
+  if (uLamp > 0.0) {
+    vec2 le = lampAt(vWP) * uLamp;
+    float w = clamp(le.y / max(le.x, 1e-3), -0.2, 0.6);
+    Lc += mix(vec3(1.0, 0.86, 0.66), vec3(1.0, 0.6, 0.3), w + 0.2) * min(pow(max(le.x, 0.0), 0.7) * 1.7, 1.5) * max(n.y, 0.35);
+  }
+  float kI = (Lc.r + Lc.g + Lc.b) / 3.0;
+  vec3 hue = Lc / max(kI, 1e-3);
+  k *= kI;
+  float lvl = floor(k * 10.0 + 0.5 + (b2 - 0.5) * 0.2) / 10.0;      // 分级：平面取最近一级，只在两级的分界附近抖动
+  vec3 col = base * lvl * hue;
+  float dayK = 1.0 - uNight;
+  col *= mix(vec3(1.0), vec3(0.82, 0.88, 1.12), clamp((0.82 - lvl) / 0.32, 0.0, 1.0) * dayK);   // 暗部偏冷
+  col *= mix(vec3(1.0), vec3(1.04, 1.0, 0.93), clamp((lvl - 0.92) / 0.12, 0.0, 1.0) * dayK);    // 亮部偏暖
+  float gy = dot(col, vec3(0.299, 0.587, 0.114));
+  col = mix(vec3(gy), col, 1.12 - uDesat);
+  if (kd == 11 && uNight > 0.0) {                        // 夜里的大雁塔：自下而上的金色投光
+    float f = floor(clamp(1.02 - vWP.y / 120.0, 0.45, 1.0) * 8.0 + b2 * 0.6) / 8.0 * (fc == 2.0 ? 0.78 : 1.0);
+    col = mix(col, base * vec3(1.06, 0.8, 0.5) * f, uNight);
+  }
+  col = max(col, emi);
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), (fc + uCls) / 255.0);
+}`;
+const PIX_POST_FS = `
+uniform sampler2D tCol; uniform sampler2D tDep;
+uniform vec2 uRT; uniform vec2 uHalf; uniform vec2 uOff; uniform float uP; uniform vec2 uPxO;
+uniform vec3 uCam; uniform vec3 uRx; uniform vec3 uUx; uniform vec3 uFx;
+uniform float uMpp; uniform float uNear; uniform float uFar; uniform float uTime; uniform float uThr; uniform float uHc; uniform float uG;
+uniform vec4 uIsle; uniform vec2 uSunH; uniform vec2 uLd; uniform vec2 uWind;
+uniform vec3 uCloudA; uniform vec3 uCloudB; uniform vec3 uCloudC; uniform vec3 uShadowT; uniform vec3 uFogC; uniform vec3 uSpark;
+uniform float uCover; uniform float uFog; uniform float uRain; uniform float uFlakes; uniform float uCsh; uniform float uDC; uniform float uNt;
+${PIX_GLSL_COMMON}
+// 云量：岛外为云海（带噪声的边界），云随风缓慢飘动；> 0.5 即为云
+float cloudD(vec2 xz) {
+  vec2 q = abs(xz - uIsle.xy) - uIsle.zw;
+  float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
+  vec2 w = xz + uWind * uTime;
+  float n = fbm(w / 230.0), m = vn(w / 90.0 + 11.0);
+  return (d + (n - 0.5) * 620.0 + (m - 0.5) * 120.0) / 360.0 + 0.5;
+}
+ivec2 cl(ivec2 p) { return clamp(p, ivec2(0), ivec2(uRT) - 1); }
+float dAt(ivec2 p) { return uNear + texelFetch(tDep, cl(p), 0).r * (uFar - uNear); }
+float clsAt(ivec2 p) { return floor(texelFetch(tCol, cl(p), 0).a * 255.0 + 0.5); }
+void main() {
+  vec2 a = floor((floor(gl_FragCoord.xy) - uHalf + uOff) / uP) + uRT * 0.5;
+  ivec2 ij = ivec2(a);
+  vec4 C = texelFetch(tCol, cl(ij), 0);
+  vec3 col = C.rgb;
+  float cls = floor(C.a * 255.0 + 0.5), fc = mod(cls, 4.0), fl = floor(cls / 4.0);
+  bool water = mod(fl, 2.0) > 0.5, tree = mod(floor(fl / 2.0), 2.0) > 0.5, isFlat = mod(floor(fl / 4.0), 2.0) > 0.5;
+  float d = dAt(ij);
+  vec2 xv = (a + 0.5 - uRT * 0.5) * uMpp;
+  vec3 O = uCam + uRx * xv.x + uUx * xv.y;
+  vec3 W = O + uFx * d;
+  vec2 pp = a + uPxO;
+  float b1 = bay(pp);
+  float dl = dAt(ij + ivec2(-1, 0)), dr = dAt(ij + ivec2(1, 0)), dd = dAt(ij + ivec2(0, -1)), du = dAt(ij + ivec2(0, 1));
+  if (water) {                                           // 水面：波光、粼纹、岸边白浪
+    vec2 c = floor(W.xz * uG * 0.5);
+    float h = h21(c), ph = fract(h * 13.7 + uTime * 0.45);
+    float wv = sin(W.x * 0.35 + W.z * 0.21 + uTime * 1.3) * sin(W.z * 0.31 - W.x * 0.12 - uTime * 0.9);
+    if (wv > 0.82) col *= 1.12;
+    else if (wv < -0.9) col *= 0.92;
+    if (h > 0.955 && ph < 0.22) col = uSpark;
+    bool shore = mod(floor(clsAt(ij + ivec2(-1, 0)) / 4.0), 2.0) < 0.5 || mod(floor(clsAt(ij + ivec2(1, 0)) / 4.0), 2.0) < 0.5
+      || mod(floor(clsAt(ij + ivec2(0, 1)) / 4.0), 2.0) < 0.5 || mod(floor(clsAt(ij + ivec2(0, -1)) / 4.0), 2.0) < 0.5;
+    if (shore) col = mix(col, uSpark * 0.94, 0.6 - 0.4 * uNt);
+  }
+  // 描边：深度二阶差（平面为 0，遇到轮廓才突变），只加在近侧像素上
+  float ex = dl + dr - 2.0 * d, ey = dd + du - 2.0 * d;
+  if (!isFlat && max(ex, ey) > uThr) col *= vec3(0.40, 0.38, 0.52);
+  else if (!isFlat && !tree) {
+    float cb = mod(clsAt(ij + ivec2(0, -1)), 4.0), cr = mod(clsAt(ij + ivec2(1, 0)), 4.0);
+    if (fc < 0.5 && (cb > 0.5 && cb < 2.5) && abs(dd - d) < 4.0 * uMpp) col *= 1.1;         // 屋面 / 台面前沿提亮
+    else if (fc > 0.5 && fc < 1.5 && cr > 1.5 && cr < 2.5 && abs(dr - d) < 4.0 * uMpp) col *= 1.08;   // 外墙角
+  }
+  // 云海按“地图平面”取样（视线与地面 y = 0 的交点），让云均匀地框住地图四周；
+  // 云影：设想云浮在其下方地面之上 uHc 高处，影子沿日光方向落下——在画面上落在云的右下方。多云天另有飘过地图的云影
+  vec2 hz = normalize(vec2(uFx.x, uFx.z));
+  vec2 sp = W.xz + uSunH * (uHc - W.y) + hz * (uHc * 1.732);
+  if (uCsh > 0.0) {
+    float cs = cloudD(sp), ci = uCover > 0.0 ? fbm((sp + uWind * uTime * 2.5) / 190.0) : 0.0;
+    if (cs > 0.5 + (b1 - 0.5) * 0.08 || ci > 1.0 - uCover * 0.8 + (b1 - 0.5) * 0.025) col *= mix(vec3(1.0), uShadowT, uCsh);
+  }
+  // 雾：越远（画面越靠上）越浓、低处更浓，分成几级并抖动过渡
+  if (uFog > 0.0) {
+    float f = uFog * clamp(0.32 + (d - uDC) / 1500.0 + (1.0 - clamp(W.y / 45.0, 0.0, 1.0)) * 0.14, 0.0, 0.9);
+    col = mix(col, uFogC, floor(f * 6.0 + b1) / 6.0);
+  }
+  // 云：受光一侧最亮，背光一侧偏暗，再下面一道深色的边
+  vec2 cp = (O + uFx * (-O.y / uFx.y)).xz;
+  float cd = cloudD(cp);
+  if (cd > 0.5 + (b1 - 0.5) * 0.05) {
+    float o = 3.0 * uMpp;
+    float cA = cloudD(cp + uLd * o * 2.0), cB = cloudD(cp - uLd * o), cB2 = cloudD(cp - uLd * o * 2.6);
+    vec3 cc = uCloudA;
+    if (cB < 0.5) cc = uCloudC;
+    else if (cB2 < 0.5 + (b1 - 0.5) * 0.04) cc = uCloudB;
+    else if (cA < 0.5) cc = min(uCloudA * 1.03, vec3(1.0));
+    else if (cd < 0.62 && b1 > 0.5) cc = mix(uCloudA, uCloudB, 0.45);
+    col = cc;
+  }
+  // 雨丝：斜向的 3 像素短线；雪花：两层大小、速度不同的像素点，左右轻摆
+  if (uRain > 0.0) {
+    float u = a.x + floor(a.y / 2.0), v = a.y + uTime * 46.0;
+    if (h21(vec2(u, floor(v / 15.0))) > 1.0 - 0.045 * uRain && fract(v / 15.0) < 0.36) col = mix(col, vec3(0.84, 0.89, 0.97), 0.62);
+  }
+  if (uFlakes > 0.0) {
+    for (int L = 0; L < 2; L++) {
+      float spd = L == 0 ? 7.0 : 13.0, cs2 = L == 0 ? 7.0 : 12.0;
+      vec2 q = vec2(a.x + floor(sin((a.y + uTime * spd) * 0.05 + float(L) * 2.0) * 2.0), a.y + uTime * spd);
+      vec2 cell = floor(q / cs2), f = floor(mod(q, cs2));
+      vec2 pos = floor(vec2(h21(cell + 3.1), h21(cell + 7.7)) * cs2);
+      if (h21(cell + float(L) * 17.0) > 1.0 - 0.45 * uFlakes && f == pos) col = mix(vec3(0.97, 0.98, 1.0), vec3(0.74, 0.78, 0.9), uNt);
+    }
+  }
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
+/* ---------- 构建 ---------- */
+function pixHex(h) { return new T.Vector3(((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255); }
+function pixBuild() {
+  const U = PIX.U = {
+    uSun: { value: new T.Vector3(0, 1, 0) }, uRgt: { value: new T.Vector3(1, 0, 0) }, uG: { value: 1 }, uWin: { value: new T.Vector4(3, 1.5, 3, 1.2) },
+    uPxO: { value: new T.Vector2() }, uShTex: { value: null }, uShM: { value: new T.Matrix4() }, uShRes: { value: PIX_SHRES },
+    uShBias: { value: 0 }, uShTx: { value: 1 }, uShOn: { value: 0 },
+    uSunC: { value: new T.Vector3(1, 1, 1) }, uAmbC: { value: new T.Vector3(1, 1, 1) }, uAmb: { value: 0.6 }, uDif: { value: 0.44 },
+    uNight: { value: 0 }, uWinOn: { value: 0 }, uLamp: { value: 0 }, uSnow: { value: 0 }, uWet: { value: 0 }, uDesat: { value: 0 },
+    uLampF: WXU.uLampF, uLampC: WXU.uLampC, uLampFB: WXU.uLampFB, uLampCB: WXU.uLampCB,      // 与三维夜景共用路灯照度图
+  };
+  const rtOpt = { minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false, depthBuffer: true };
+  PIX.sh = new T.WebGLRenderTarget(PIX_SHRES, PIX_SHRES, Object.assign({}, rtOpt, { depthTexture: new T.DepthTexture(PIX_SHRES, PIX_SHRES) }));
+  U.uShTex.value = PIX.sh.depthTexture;
+  PIX.cam = new T.OrthographicCamera(-1, 1, 1, -1, PIX_NEAR, PIX_FAR);
+  PIX.shCam = new T.OrthographicCamera(-1, 1, 1, -1, 10, 5000);
+  PIX.depthMat = new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide });
+  PIX.post = new T.ShaderMaterial({
+    uniforms: {
+      tCol: { value: null }, tDep: { value: null }, uRT: { value: new T.Vector2() }, uHalf: { value: new T.Vector2() }, uOff: { value: new T.Vector2() }, uP: { value: 2 },
+      uPxO: { value: new T.Vector2() }, uCam: { value: new T.Vector3() }, uRx: { value: new T.Vector3() }, uUx: { value: new T.Vector3() }, uFx: { value: new T.Vector3() },
+      uMpp: { value: 1 }, uNear: { value: PIX_NEAR }, uFar: { value: PIX_FAR }, uTime: { value: 0 }, uThr: { value: 1.5 }, uHc: { value: PIX_HC }, uG: { value: 1 },
+      uIsle: { value: new T.Vector4(...PIX_ISLE) }, uSunH: { value: new T.Vector2() }, uLd: { value: new T.Vector2(1, 0) }, uWind: { value: new T.Vector2(-3.2, 1.4) },
+      uCloudA: { value: new T.Vector3() }, uCloudB: { value: new T.Vector3() }, uCloudC: { value: new T.Vector3() }, uShadowT: { value: new T.Vector3() },
+      uFogC: { value: new T.Vector3() }, uSpark: { value: new T.Vector3() }, uCover: { value: 0 }, uFog: { value: 0 }, uRain: { value: 0 }, uFlakes: { value: 0 },
+      uCsh: { value: 1 }, uDC: { value: PIX_DIST }, uNt: { value: 0 },
+    },
+    vertexShader: 'void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: PIX_POST_FS, depthTest: false, depthWrite: false,
+  });
+  const q = new T.Mesh(new T.PlaneGeometry(2, 2), PIX.post); q.frustumCulled = false;
+  PIX.postScene = new T.Scene(); PIX.postScene.add(q);
+  PIX.postCam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  // 材质反查：没有 matKey 的网格（车辆、塔檐铃铎等）按材质对象找键名
+  const addSet = (S) => { for (const k in S) if (S[k] && S[k].isMaterial && !PIX.rev.has(S[k])) PIX.rev.set(S[k], k); };
+  addSet(M); addSet(MC); addSet(MCITY);
+  pagodaGroup.traverse((o) => { if (o.userData && o.userData.mats) addSet(o.userData.mats); });
+  PIX.treeGrp = pixBuildTrees();
+  PIX.treeGrp.add(PIX.lampGrp = pixBuildLamps());
+  PIX.treeGrp.visible = false;
+  scene.add(PIX.treeGrp);
+  PIX.built = true;
+}
+function pixMatFor(key, orig) {
+  const def = PIX_MAT[key]; if (!def) return null;
+  const o = orig || {};
+  const sig = key + '|' + (o.side || 0) + '|' + (o.polygonOffset ? o.polygonOffsetFactor + ',' + o.polygonOffsetUnits : '');
+  let m = PIX.mats.get(sig);
+  if (m) return m;
+  m = new T.ShaderMaterial({
+    uniforms: Object.assign({ uBase: { value: pixHex(def[0]) }, uKind: { value: def[1] }, uCls: { value: def[2] }, uVS: { value: 1 } }, PIX.U),
+    vertexShader: PIX_VS, fragmentShader: PIX_FS, vertexColors: true, side: o.side || T.FrontSide,
+    polygonOffset: !!o.polygonOffset, polygonOffsetFactor: o.polygonOffsetFactor || 0, polygonOffsetUnits: o.polygonOffsetUnits || 0,
+  });
+  PIX.mats.set(sig, m);
+  return m;
+}
+// 像素树冠：按原有每株树的位置、大小与叶色生成；圆冠用不规则的低面数球体，松树用两层圆锥
+function pixBuildTrees() {
+  const grp = new T.Group(), list = [];
+  const m = new T.Matrix4(), w = new T.Matrix4(), c = new T.Vector3(), p = new T.Vector3(), s = new T.Vector3(), qq = new T.Quaternion(), col = new T.Color();
+  const srcs = [trees, streetTrees, city && city.userData.cityTrees, city && city.userData.gardenFull].filter(Boolean);
+  for (const g of srcs) {
+    g.updateMatrixWorld(true);
+    g.traverse((o) => {
+      if (!o.isInstancedMesh || o.userData.matKey !== 'leaf') return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const bb = o.geometry.boundingBox, ctr = bb.getCenter(new T.Vector3()), hs = bb.getSize(new T.Vector3()).multiplyScalar(0.5);
+      for (let i = 0; i < o.count; i++) {
+        o.getMatrixAt(i, m); w.multiplyMatrices(o.matrixWorld, m);
+        c.copy(ctr).applyMatrix4(w); w.decompose(p, qq, s);
+        if (o.instanceColor) col.fromBufferAttribute(o.instanceColor, i); else col.setRGB(1, 1, 1);
+        list.push({ x: c.x, y: c.y, z: c.z, r: (hs.x * s.x + hs.z * s.z) * 0.5, ry: hs.y * s.y, kind: o.userData.kind || 'broad', v: [col.r, col.g, col.b], bx: p.x, bz: p.z });
+      }
+    });
+  }
+  const rnd = rng32(4242);
+  const lumpy = (seed) => {
+    let g = new T.IcosahedronGeometry(1, 1); g.deleteAttribute('uv'); g.deleteAttribute('normal');
+    g = pixMergeVertices(g);
+    const pa = g.attributes.position, rr = rng32(seed);
+    for (let i = 0; i < pa.count; i++) {
+      const k = 0.86 + rr() * 0.26; let x = pa.getX(i) * k, y = pa.getY(i) * k, z = pa.getZ(i) * k;
+      if (y < -0.35) y = -0.35 + (y + 0.35) * 0.35;           // 树冠底部略平
+      pa.setXYZ(i, x, y, z);
+    }
+    g.computeVertexNormals(); return g;
+  };
+  const coneStack = () => {
+    const parts = [[1.0, 1.15, -0.45], [0.72, 1.0, 0.25]].map(([r, h, y]) => { const k = new T.ConeGeometry(r, h, 7, 1); k.translate(0, y, 0); k.deleteAttribute('uv'); k.deleteAttribute('normal'); return k; });
+    let g = A.mergeGeometries(parts.map((x) => x.toNonIndexed()), false); g = pixMergeVertices(g); g.computeVertexNormals(); return g;
+  };
+  const shapes = { round: [lumpy(11), lumpy(23)], pine: [coneStack()] };
+  const trunk = new T.BoxGeometry(1, 1, 1); trunk.translate(0, 0.5, 0); trunk.deleteAttribute('uv');
+  const buckets = new Map();
+  for (const t of list) {
+    const shp = t.kind === 'pine' ? 'pine' : 'round', vi = shp === 'round' ? (rnd() < 0.5 ? 0 : 1) : 0, key = shp + vi;
+    if (!buckets.has(key)) buckets.set(key, { geo: shapes[shp][vi], items: [] });
+    buckets.get(key).items.push(t);
+  }
+  const lin = (x) => Math.pow(Math.max(0, x), 2.2);
+  const tm = pixMatFor('tree'), bm = pixMatFor('bark'), up = new T.Vector3(0, 1, 0);
+  for (const { geo, items } of buckets.values()) {
+    const im = new T.InstancedMesh(geo, tm, items.length);
+    items.forEach((t, i) => {
+      const cy = t.kind === 'cypress' ? 0.62 : 0.84, r = Math.max(0.8, t.r * (t.kind === 'cypress' ? 0.62 : 0.8)), ry = Math.max(0.9, t.ry * cy);
+      qq.setFromAxisAngle(up, rnd() * Math.PI * 2); p.set(t.x, t.y - t.ry * 0.05, t.z); s.set(r, ry, r * (0.9 + rnd() * 0.2));
+      m.compose(p, qq, s); im.setMatrixAt(i, m);
+      let hex = PIX_TREE[t.kind] || PIX_TREE.broad; const au = PIX_AUTUMN[t.kind];
+      if (au && rnd() < au[0]) hex = au[1];
+      const b = pixHex(hex), vv = t.v.map((x) => Math.pow(Math.max(0.2, x), 0.4545)), j = 0.94 + rnd() * 0.12;
+      col.setRGB(lin(b.x * vv[0] * j), lin(b.y * vv[1] * j), lin(b.z * vv[2] * j)); im.setColorAt(i, col);
+    });
+    im.computeBoundingSphere(); im.userData.pixTree = true; grp.add(im);
+  }
+  const tk = new T.InstancedMesh(trunk, bm, list.length);
+  list.forEach((t, i) => {
+    const h = Math.max(1.2, t.y - t.ry * 0.55), wd = clamp(t.r * 0.11, 0.35, 0.9);
+    m.compose(p.set(t.bx, 0, t.bz), qq.identity(), s.set(wd, h, wd)); tk.setMatrixAt(i, m);
+  });
+  tk.computeBoundingSphere(); grp.add(tk);
+  PIX.treeCount = list.length;
+  return grp;
+}
+// 夜里的灯头与航空障碍灯：每盏一个小方块（着色器里按缩放级别放大到至少一两个像素）
+function pixBuildLamps() {
+  const grp = new T.Group(), box = new T.BoxGeometry(1, 1, 1), m = new T.Matrix4();
+  box.deleteAttribute('uv');
+  const H = [7.6, 3.4, 4.6, 1.25];
+  const lamps = templeLamps().concat(NIGHT_LAMPS).filter((l) => l[2] < 4);
+  const head = new T.InstancedMesh(box, pixMatFor('lampHead'), lamps.length);
+  lamps.forEach(([x, z, kind, arm], i) => { const off = kind === 0 ? 2.05 : 0; m.makeTranslation(x + Math.sin(arm) * off, H[kind], z + Math.cos(arm) * off); head.setMatrixAt(i, m); });
+  head.computeBoundingSphere(); grp.add(head);
+  if (NIGHT_REDS.length) {
+    const red = new T.InstancedMesh(box, pixMatFor('red'), NIGHT_REDS.length);
+    NIGHT_REDS.forEach((r, i) => { m.makeTranslation(r[0], r[1] + 0.3, r[2]); red.setMatrixAt(i, m); });
+    red.computeBoundingSphere(); grp.add(red);
+  }
+  PIX.lampMats = [pixMatFor('lampHead'), pixMatFor('red')];
+  return grp;
+}
+// 进入 / 退出时临时替换可见性与材质；退出时按原样逆序恢复
+function pixApply(on) {
+  if (!on) { for (let i = PIX.swap.length - 1; i >= 0; i--) { const [o, k, v] = PIX.swap[i]; o[k] = v; } PIX.swap.length = 0; PIX.nonCast.length = 0; return; }
+  const set = (o, k, v) => { PIX.swap.push([o, k, o[k]]); o[k] = v; };
+  const keep = new Set([ground, compound, pagodaGroup, city, PIX.treeGrp]);
+  for (const ch of scene.children) if (!keep.has(ch) && !ch.isLight && ch.visible) set(ch, 'visible', false);
+  set(PIX.treeGrp, 'visible', true); set(PIX.lampGrp, 'visible', false);
+  PIX.glows = [];
+  const cu = city.userData;
+  for (const g of [cu.cityTrees, cu.gardenFull, cu.gardenLite]) if (g && g.visible) set(g, 'visible', false);
+  const skip = new Set([cu.cityTrees, cu.gardenFull, cu.gardenLite].filter(Boolean));
+  const walk = (o) => {
+    if (skip.has(o)) return;
+    if (o.isMesh) {
+      const key = o.userData.matKey || PIX.rev.get(o.material);
+      const pm = key && key !== 'leaf' ? pixMatFor(key, o.material) : null;
+      if (!pm) { if (o.visible) set(o, 'visible', false); }
+      else {
+        set(o, 'material', pm);
+        if (key === 'glow') { set(o, 'visible', o.visible); PIX.glows.push(o); }      // 轮廓灯带：按昼夜显隐
+        else if ((PIX_MAT[key][2] & 16) && o.visible) PIX.nonCast.push(o);
+      }
+    }
+    for (const ch of o.children) walk(ch);
+  };
+  for (const root of [ground, compound, pagodaGroup, city]) walk(root);
+  set(scene, 'background', null); set(scene, 'fog', null); set(scene, 'environment', null);
+}
+
+/* ---------- 视图 ---------- */
+function pixSun(th, elDeg) {
+  // 光从画面左上方来（像素画的惯例）：顶面最亮、左墙受光、右墙背光，影子落向画面右侧；随视角一起转。黄昏时太阳低、影子长
+  const Rx = Math.cos(th), Rz = -Math.sin(th), Vx = Math.sin(th), Vz = Math.cos(th);
+  const hx = -Rx * 0.6 + Vx * 0.05, hz = -Rz * 0.6 + Vz * 0.05, hl = Math.hypot(hx, hz), el = (elDeg || 52) * DEG;
+  return new T.Vector3(hx / hl * Math.cos(el), Math.sin(el), hz / hl * Math.cos(el));
+}
+/* ---------- 天气与时间 ---------- */
+// 与三维场景共用：进入时读取三维的天气、时间；在像素地图里切换也会同步回三维
+const PIX_WX = ['clear', 'cloudy', 'overcast', 'fog', 'rain', 'snow'];
+let PIX_DUSK = 0;
+function pixDuskMin() {
+  if (!PIX_DUSK) { PIX_DUSK = 1050; for (let m = 960; m < 1200; m += 5) if (sunAt(m).elev / DEG < 9) { PIX_DUSK = m; break; } }
+  return PIX_DUSK;
+}
+function pixEnvFrom3D() {
+  const k = wxKey === 'storm' ? 'rain' : wxKey;
+  PIX.env.wx = PIX_WX.includes(k) ? k : 'clear';
+  PIX.env.tod = isNightTime(timeMin) ? 'night' : (timeMin >= 720 && sunAt(timeMin).elev / DEG < 14 ? 'dusk' : 'day');
+}
+function pixEnvParams() {
+  const { wx, tod } = PIX.env;
+  const P = { el: 52, sunC: [1, 1, 1], dif: 0.44, ambC: [1, 1, 1], amb: 0.6, sh: 1, night: 0, winOn: 0, lamp: 0, snow: 0, wet: 0, desat: 0,
+    cover: 0, fog: 0, rain: 0, flakes: 0, csh: 1, shT: [0.78, 0.81, 0.92], spark: [0.86, 0.95, 1.0], fogC: [0.83, 0.85, 0.87],
+    cloud: [[0.97, 0.975, 1.0], [0.80, 0.83, 0.95], [0.63, 0.67, 0.84]] };
+  if (tod === 'dusk') Object.assign(P, { el: 24, sunC: [1.22, 0.86, 0.54], dif: 0.64, ambC: [0.84, 0.76, 1.02], amb: 0.48, winOn: 0.22, lamp: 0.42,
+    shT: [0.74, 0.7, 0.9], spark: [1.0, 0.86, 0.66], fogC: [0.86, 0.76, 0.74], cloud: [[1.0, 0.87, 0.75], [0.93, 0.69, 0.63], [0.6, 0.48, 0.66]] });
+  if (tod === 'night') Object.assign(P, { el: 46, sunC: [0.62, 0.72, 1.0], dif: 0.13, ambC: [0.5, 0.58, 1.0], amb: 0.36, night: 1, winOn: 0.58, lamp: 1, csh: 0,
+    spark: [1.0, 0.84, 0.5], fogC: [0.24, 0.27, 0.36], cloud: [[0.4, 0.44, 0.6], [0.3, 0.33, 0.48], [0.21, 0.23, 0.36]] });
+  const oc = { clear: 0, cloudy: 0, overcast: 1, fog: 1, rain: 1, snow: 0.8 }[wx] || 0;
+  if (oc) {
+    P.dif *= 1 - 0.85 * oc; P.amb += (tod === 'night' ? 0.03 : 0.12) * oc; P.sh = oc > 0.5 ? 0 : 1; P.csh = 0; P.desat = 0.25 * oc;
+    if (tod !== 'night') { P.ambC = [0.94, 0.96, 1.0]; P.cloud = [[0.88, 0.89, 0.92], [0.76, 0.78, 0.83], [0.62, 0.64, 0.7]]; P.winOn = Math.max(P.winOn, 0.08); }
+  }
+  if (wx === 'cloudy') { P.cover = 0.5; P.dif *= 0.94; }
+  if (wx === 'fog') P.fog = 1;
+  if (wx === 'rain') { P.wet = 1; P.rain = 1; P.amb -= 0.05; }
+  if (wx === 'snow') { P.snow = 1; P.flakes = 1; if (tod !== 'night') P.fogC = [0.9, 0.92, 0.95]; }
+  return P;
+}
+function pixEnvApply() {
+  const P = PIX.envP = pixEnvParams(), U = PIX.U, u = PIX.post.uniforms;
+  U.uSunC.value.set(...P.sunC); U.uAmbC.value.set(...P.ambC); U.uAmb.value = P.amb; U.uDif.value = P.dif;
+  U.uNight.value = P.night; U.uWinOn.value = P.winOn; U.uLamp.value = P.lamp; U.uSnow.value = P.snow; U.uWet.value = P.wet; U.uDesat.value = P.desat;
+  u.uCloudA.value.set(...P.cloud[0]); u.uCloudB.value.set(...P.cloud[1]); u.uCloudC.value.set(...P.cloud[2]); u.uShadowT.value.set(...P.shT);
+  u.uFogC.value.set(...P.fogC); u.uSpark.value.set(...P.spark); u.uCover.value = P.cover; u.uFog.value = P.fog; u.uRain.value = P.rain; u.uFlakes.value = P.flakes;
+  u.uCsh.value = P.csh; u.uNt.value = P.night;
+  const lights = PIX.env.tod !== 'day';
+  if (PIX.on) { PIX.lampGrp.visible = lights; for (const o of PIX.glows) o.visible = lights; }
+  PIX.envSig = PIX.env.wx + '/' + PIX.env.tod;
+  pixEnvUI();
+}
+function pixEnvUI() {
+  if (!PIX.el.env) return;
+  for (const b of PIX.el.env.querySelectorAll('[data-wx]')) b.setAttribute('aria-checked', String(b.dataset.wx === PIX.env.wx));
+  for (const b of PIX.el.env.querySelectorAll('[data-tod]')) b.setAttribute('aria-checked', String(b.dataset.tod === PIX.env.tod));
+  PIX.el.root.dataset.tod = PIX.env.tod;
+}
+function pixSetEnv(o) {
+  const nx = Object.assign({}, PIX.env, o);
+  if (nx.wx === PIX.env.wx && nx.tod === PIX.env.tod) return;
+  pixSnap(1);
+  Object.assign(PIX.env, nx); pixEnvApply();
+  PIX.dirty = true; PIX.fadeGo = { s: 1 };
+  // 同步回三维场景（返回 3D 时看到同样的天气与时刻）
+  if (o.wx) setWeather(o.wx);
+  if (o.tod) {
+    const dayNow = !isNightTime(timeMin) && !(timeMin >= 720 && sunAt(timeMin).elev / DEG < 14);
+    applyTime(o.tod === 'night' ? 1230 : o.tod === 'dusk' ? pixDuskMin() : (dayNow ? timeMin : 900));
+  }
+}
+function pixWin(g) {
+  // 窗格尺寸按画面像素设计：g = 2 时 6 px 一开间、窗宽 3 px，7 px 一层、窗高 3 px
+  const vpm = 1.2247 * g;
+  const bay = g >= 2 ? 6 : g >= 1 ? 3 : 2, ww = g >= 2 ? 3 : g >= 1 ? 2 : 1, fl = g >= 2 ? 7 : g >= 1 ? 4 : 2, wh = g >= 2 ? 3 : g >= 1 ? 2 : 1;
+  return [bay / g, ww / g, fl / vpm, wh / vpm];
+}
+function pixView() {
+  const lv = PIX_LV[PIX.lvl], mpp = Math.SQRT1_2 / lv.g;
+  renderer.getDrawingBufferSize(_pxV2);
+  const W = _pxV2.x, H = _pxV2.y, pr = W / Math.max(1, canvas.clientWidth);
+  const P = Math.max(1, Math.round(lv.P * pr));
+  const rw = (Math.ceil(W / P) + 4) & ~1, rh = (Math.ceil(H / P) + 4) & ~1;
+  const th = (45 + 90 * PIX.rot) * DEG, se = Math.sin(PIX_EL), ce = Math.cos(PIX_EL), st = Math.sin(th), ct = Math.cos(th);
+  const R = new T.Vector3(ct, 0, -st), U = new T.Vector3(-se * st, ce, -se * ct), D = new T.Vector3(ce * st, se, ce * ct);
+  const r = PIX.cx * R.x + PIX.cz * R.z, u = PIX.cx * U.x + PIX.cz * U.z;
+  const ri = Math.round(r / mpp), ui = Math.round(u / mpp);
+  const Ts = new T.Vector3(PIX.cx, 0, PIX.cz).addScaledVector(R, ri * mpp - r).addScaledVector(U, ui * mpp - u);
+  return {
+    lv, mpp, W, H, pr, P, rw, rh, th, R, U, D, Ts, r, u, sun: pixSun(th, PIX.envP ? PIX.envP.el : 52),
+    offX: Math.round((r / mpp - ri) * P), offY: Math.round((u / mpp - ui) * P),
+    pxo: [((ri - rw / 2) % 4 + 4) % 4, ((ui - rh / 2) % 4 + 4) % 4],
+    sig: [PIX.lvl, PIX.rot, ri, ui, rw, rh, PIX.envSig].join(','),
+  };
+}
+function pixEnsureRT(w, h) {
+  if (PIX.rt && PIX.rt.width === w && PIX.rt.height === h) return PIX.rt;
+  if (PIX.rt) { PIX.rt.depthTexture.dispose(); PIX.rt.dispose(); }
+  PIX.rt = new T.WebGLRenderTarget(w, h, { minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false, depthBuffer: true, depthTexture: new T.DepthTexture(w, h) });
+  return PIX.rt;
+}
+function pixWithRenderer(fn) {
+  const sm = renderer.shadowMap, nu = sm.needsUpdate, ov = scene.overrideMaterial;
+  sm.needsUpdate = false;
+  try { fn(); } finally { sm.needsUpdate = nu; scene.overrideMaterial = ov; }
+}
+function pixRenderShadow(v) {
+  const P = PIX.envP;
+  if (P && !P.sh) { PIX.U.uShOn.value = 0; PIX.shV = null; return; }               // 阴天、雨雪、雾：没有硬影子
+  const rho = Math.ceil((0.5 * Math.hypot(v.rw * v.mpp, v.rh * v.mpp / Math.sin(PIX_EL)) + 30 + 70 / Math.tan((P ? P.el : 52) * DEG)) / 20) * 20;
+  const S = PIX.shV;
+  if (S && S.rot === PIX.rot && S.rho === rho && S.env === PIX.envSig && Math.hypot(S.x - PIX.cx, S.z - PIX.cz) < rho * 0.22) { PIX.U.uShOn.value = 1; return; }
+  const L = v.sun, tx = 2 * rho / PIX_SHRES, cam = PIX.shCam;
+  const sR = new T.Vector3(0, 1, 0).cross(L).normalize(), sU = L.clone().cross(sR);
+  const c = new T.Vector3(PIX.cx, 0, PIX.cz), a = c.dot(sR), b = c.dot(sU);
+  c.addScaledVector(sR, Math.round(a / tx) * tx - a).addScaledVector(sU, Math.round(b / tx) * tx - b);
+  cam.left = -rho; cam.right = rho; cam.top = rho; cam.bottom = -rho; cam.near = 10; cam.far = 5000;
+  cam.position.copy(c).addScaledVector(L, 2500); cam.up.set(0, 1, 0); cam.lookAt(c);
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  pixWithRenderer(() => {
+    scene.overrideMaterial = PIX.depthMat;
+    const hide = PIX.nonCast.concat(PIX.glows, [PIX.lampGrp]), vis = hide.map((o) => o.visible);
+    for (const o of hide) o.visible = false;
+    renderer.setRenderTarget(PIX.sh); renderer.setClearColor(0xffffff, 1); renderer.clear(true, true, false);
+    renderer.render(scene, cam);
+    hide.forEach((o, i) => { o.visible = vis[i]; });
+  });
+  PIX.U.uShM.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  PIX.U.uShTx.value = tx; PIX.U.uShBias.value = 0.25 / (cam.far - cam.near); PIX.U.uShOn.value = 1;
+  PIX.shV = { rot: PIX.rot, rho, x: PIX.cx, z: PIX.cz, env: PIX.envSig };
+}
+function pixRenderMain(v) {
+  const rt = pixEnsureRT(v.rw, v.rh), cam = PIX.cam;
+  cam.left = -v.rw / 2 * v.mpp; cam.right = v.rw / 2 * v.mpp; cam.top = v.rh / 2 * v.mpp; cam.bottom = -v.rh / 2 * v.mpp;
+  cam.near = PIX_NEAR; cam.far = PIX_FAR;
+  cam.position.copy(v.Ts).addScaledVector(v.D, PIX_DIST); cam.up.set(0, 1, 0); cam.lookAt(v.Ts);
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  const U = PIX.U, wn = pixWin(v.lv.g);
+  U.uSun.value.copy(v.sun); U.uRgt.value.copy(v.R); U.uG.value = v.lv.g; U.uWin.value.set(...wn); U.uPxO.value.set(...v.pxo);
+  for (const m of PIX.lampMats) m.uniforms.uVS.value = Math.max(0.8, 1.45 * v.mpp);    // 灯头至少一两个像素大
+  pixWithRenderer(() => {
+    renderer.setRenderTarget(rt); renderer.setClearColor(0xe8ebf6, 1); renderer.clear(true, true, false);
+    renderer.render(scene, cam);
+  });
+}
+function pixRenderPost(v) {
+  const u = PIX.post.uniforms;
+  u.tCol.value = PIX.rt.texture; u.tDep.value = PIX.rt.depthTexture;
+  u.uRT.value.set(v.rw, v.rh); u.uHalf.value.set(Math.floor(v.W / 2), Math.floor(v.H / 2)); u.uOff.value.set(v.offX, v.offY); u.uP.value = v.P;
+  u.uPxO.value.set(...v.pxo); u.uCam.value.copy(PIX.cam.position); u.uRx.value.copy(v.R); u.uUx.value.copy(v.U); u.uFx.value.copy(v.D).negate();
+  u.uMpp.value = v.mpp; u.uTime.value = PIX.t; u.uThr.value = Math.max(1.6, 3.2 * v.mpp); u.uG.value = v.lv.g;
+  u.uSunH.value.set(v.sun.x / v.sun.y, v.sun.z / v.sun.y);
+  u.uLd.value.set(-v.R.x - Math.sin(v.th), -v.R.z - Math.cos(v.th)).normalize();
+  pixWithRenderer(() => {
+    renderer.setRenderTarget(null); renderer.setScissorTest(false);
+    renderer.getSize(_pxV2b); renderer.setViewport(0, 0, _pxV2b.x, _pxV2b.y);
+    renderer.render(PIX.postScene, PIX.postCam);
+  });
+}
+
+/* ---------- 每帧 ---------- */
+function pixTick(dt) {
+  PIX.t += dt;
+  if (resizeRenderer()) PIX.dirty = true;
+  if (!PIX.drag && Math.abs(PIX.vx) + Math.abs(PIX.vz) > 2) {
+    PIX.cx += PIX.vx * dt; PIX.cz += PIX.vz * dt;
+    const k = Math.exp(-dt * 5.5); PIX.vx *= k; PIX.vz *= k;
+    pixClamp(); PIX.dirty = true;
+  } else if (!PIX.drag) PIX.vx = PIX.vz = 0;
+  if (document.hidden) return false;
+  if (PIX.dirty) {
+    const v = pixView(); PIX.view = v;
+    if (v.sig !== PIX.sig) { pixRenderShadow(v); pixRenderMain(v); PIX.sig = v.sig; STATS.renders++; }
+    pixRenderPost(v); pixLabels(v); pixHud(v);
+    PIX.dirty = false; PIX.lastPost = PIX.t;
+    if (PIX.fadeGo) pixFadeStart();
+    return true;
+  }
+  // 静止时只重跑后处理（云、水面），约每秒 12 帧，开销极小
+  const fps = PIX.envP && (PIX.envP.rain || PIX.envP.flakes) ? 20 : 12;
+  if (PIX.view && PIX.t - PIX.lastPost > 1 / fps) { pixRenderPost(PIX.view); PIX.lastPost = PIX.t; return true; }
+  return false;
+}
+function pixClamp() { PIX.cx = clamp(PIX.cx, PIX_PAN[0], PIX_PAN[2]); PIX.cz = clamp(PIX.cz, PIX_PAN[1], PIX_PAN[3]); }
+function pixDefaultLevel() { return window.innerWidth < 700 ? 5 : 4; }
+function pixHome(fade) {
+  if (fade) pixSnap(1);
+  PIX.cx = 0; PIX.cz = window.innerWidth < 700 ? -55 : -70; PIX.lvl = pixDefaultLevel(); PIX.rot = 0; PIX.vx = PIX.vz = 0;
+  PIX.dirty = true; if (fade) PIX.fadeGo = { s: 1 };
+}
+
+/* ---------- 进入 / 退出 ---------- */
+function pixRequest() {
+  if (DEMO.on || TOUR.on || PIX.on) return;
+  if (mode === 'explode') exitExplode(false);
+  else if (mode === 'detail') exitDetail(false);
+  if (mode === 'court' && explodeK < 1e-3 && !camTween) pixEnter(); else PIX.pending = true;
+}
+function pixCheckPending() { if (PIX.pending && mode === 'court' && explodeK < 1e-3 && !camTween) pixEnter(); }
+function pixEnter() {
+  PIX.pending = false;
+  if (PIX.on) return;
+  try {
+    if (!PIX.built) pixBuild();
+  } catch (err) { console.error(err); PIX.built = false; return; }
+  if (PT.on) setPathTrace(false);
+  if (document.body.classList.contains('zen')) setZen(false);
+  if (controls.autoRotate) setOrbit(false);
+  PIX.clear = [renderer.getClearColor(new T.Color()), renderer.getClearAlpha()];
+  pixApply(true);
+  PIX.on = true; PIX.sig = ''; PIX.shV = null; PIX.dirty = true; PIX.t = 0;
+  controls.enabled = false;
+  if (!PIX.visited) { pixHome(false); PIX.visited = true; }
+  pixEnvFrom3D(); pixEnvApply();
+  document.body.classList.add('pixmode');
+  PIX.el.root.hidden = false;
+  PIX.el.surf.focus({ preventScroll: true });
+}
+function pixExit() {
+  if (!PIX.on) return;
+  PIX.on = false; PIX.drag = false; PIX.ptr.clear(); PIX.pinch = null; PIX.fadeGo = null; PIX.vx = PIX.vz = 0;
+  PIX.el.fade.style.transition = 'none'; PIX.el.fade.style.opacity = '0';
+  pixApply(false);
+  PIX.el.root.hidden = true;
+  document.body.classList.remove('pixmode');
+  controls.enabled = true;
+  renderer.setRenderTarget(null);
+  if (PIX.clear) renderer.setClearColor(PIX.clear[0], PIX.clear[1]);
+  resizeRenderer(); updateViewOffset(false);
+  requestRender();
+  $('btnPix').focus({ preventScroll: true });
+}
+
+/* ---------- 交互 ---------- */
+function pixScale(v) { return v.P / v.mpp / v.pr; }          // CSS 像素 / 米（视平面）
+function pixPanCss(dx, dy) {
+  const v = PIX.view || pixView(), s = pixScale(v), se = Math.sin(PIX_EL);
+  const xv = dx / s, yv = dy / s, hx = -Math.sin(v.th), hz = -Math.cos(v.th);
+  const ox = -v.R.x * xv + hx * yv / se, oz = -v.R.z * xv + hz * yv / se;
+  PIX.cx += ox; PIX.cz += oz; pixClamp(); PIX.dirty = true;
+  return [ox, oz];
+}
+function pixZoom(dir, ax, ay) {        // dir > 0 放大；ax, ay：相对画面中心的 CSS 像素位置（向下为正）
+  const nl = clamp(PIX.lvl - Math.sign(dir), 0, PIX_LV.length - 1);
+  if (nl === PIX.lvl) return;
+  const v0 = PIX.view || pixView(), s0 = pixScale(v0);
+  const lv1 = PIX_LV[nl], mpp1 = Math.SQRT1_2 / lv1.g, s1 = Math.max(1, Math.round(lv1.P * v0.pr)) / mpp1 / v0.pr;
+  ax = ax || 0; ay = ay || 0;
+  const se = Math.sin(PIX_EL), hx = -Math.sin(v0.th), hz = -Math.cos(v0.th);
+  const dxv = ax / s0 - ax / s1, dyv = -ay / s0 + ay / s1;
+  pixSnap(s1 / s0, ax, ay);
+  PIX.cx += v0.R.x * dxv + hx * dyv / se; PIX.cz += v0.R.z * dxv + hz * dyv / se;
+  PIX.lvl = nl; PIX.vx = PIX.vz = 0; pixClamp(); PIX.dirty = true; PIX.fadeGo = { s: s1 / s0 };
+}
+function pixRotate(d) { pixSnap(1); PIX.rot = (PIX.rot + d + 4) % 4; PIX.vx = PIX.vz = 0; PIX.dirty = true; PIX.fadeGo = { s: 1 }; }
+// 过渡：先把当前画面拷到一张 2D 画布上盖住，新画面渲染好后再按像素风的阶梯节奏淡出（缩放时顺带放大 / 缩小）
+function pixSnap(scale, ax, ay) {
+  const fc = PIX.el.fade;
+  if (!PIX.view || !PIX.rt || matchMedia('(prefers-reduced-motion: reduce)').matches) { fc.style.opacity = '0'; return; }
+  if (fc.width !== canvas.width || fc.height !== canvas.height) { fc.width = canvas.width; fc.height = canvas.height; }
+  pixRenderPost(PIX.view);
+  const ctx = fc.getContext('2d'); ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, fc.width, fc.height); ctx.drawImage(canvas, 0, 0);
+  fc.style.transition = 'none'; fc.style.opacity = '1'; fc.style.transform = 'none';
+  fc.style.transformOrigin = `${canvas.clientWidth / 2 + (ax || 0)}px ${canvas.clientHeight / 2 + (ay || 0)}px`;
+  PIX.snapS = scale;
+}
+function pixFadeStart() {
+  const fc = PIX.el.fade, s = (PIX.fadeGo && PIX.fadeGo.s) || 1; PIX.fadeGo = null;
+  if (fc.style.opacity !== '1') return;
+  void fc.offsetWidth;
+  fc.style.transition = 'opacity .36s steps(4, end), transform .24s steps(3, end)';
+  fc.style.opacity = '0'; if (s !== 1) fc.style.transform = `scale(${s})`;
+}
+function pixKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const v = PIX.view, step = v ? Math.min(canvas.clientWidth, canvas.clientHeight) / 5 : 120;
+  let used = true;
+  switch (e.key) {
+    case 'Escape': pixExit(); break;
+    case 'ArrowLeft': pixPanCss(step, 0); break;
+    case 'ArrowRight': pixPanCss(-step, 0); break;
+    case 'ArrowUp': pixPanCss(0, step); break;
+    case 'ArrowDown': pixPanCss(0, -step); break;
+    case '+': case '=': pixZoom(1); break;
+    case '-': case '_': pixZoom(-1); break;
+    case 'q': case 'Q': pixRotate(-1); break;
+    case 'e': case 'E': pixRotate(1); break;
+    case 'Home': case '0': pixHome(true); break;
+    case 'n': case 'N': pixSetEnv({ tod: PIX.env.tod === 'night' ? 'day' : 'night' }); break;
+    default: used = false;
+  }
+  if (used) e.preventDefault();
+}
+function pixBindUI() {
+  const root = $('pix');
+  PIX.el = { root, surf: $('pixSurface'), fade: $('pixFade'), lbl: $('pixLabels'), bar: $('pixScaleBar'), barT: $('pixScaleTxt'), comp: $('pixCompass'), lvl: $('pixLvl') };
+  $('btnPix').addEventListener('click', pixRequest);
+  canvas.addEventListener('webglcontextrestored', () => { PIX.sig = ''; PIX.shV = null; PIX.dirty = true; });
+  $('pixExit').addEventListener('click', pixExit);
+  $('pixIn').addEventListener('click', () => pixZoom(1));
+  $('pixOut').addEventListener('click', () => pixZoom(-1));
+  $('pixRotL').addEventListener('click', () => pixRotate(-1));
+  $('pixRotR').addEventListener('click', () => pixRotate(1));
+  $('pixHome').addEventListener('click', () => pixHome(true));
+  PIX.el.env = $('pixEnv');
+  PIX.el.env.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || !PIX.on) return;
+    if (b.dataset.wx) pixSetEnv({ wx: b.dataset.wx }); else if (b.dataset.tod) pixSetEnv({ tod: b.dataset.tod });
+  });
+  const S = PIX.el.surf;
+  const rel = (e) => { const r = S.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2]; };
+  let last = null, lastT = 0;
+  S.addEventListener('pointerdown', (e) => {
+    if (!PIX.on) return;
+    S.setPointerCapture(e.pointerId);
+    PIX.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    PIX.vx = PIX.vz = 0;
+    if (PIX.ptr.size === 1) { PIX.drag = true; last = { x: e.clientX, y: e.clientY }; lastT = performance.now(); S.classList.add('drag'); }
+    else if (PIX.ptr.size === 2) {
+      const [a, b] = [...PIX.ptr.values()];
+      PIX.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+    }
+  });
+  S.addEventListener('pointermove', (e) => {
+    if (!PIX.on || !PIX.ptr.has(e.pointerId)) return;
+    PIX.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (PIX.ptr.size >= 2 && PIX.pinch) {
+      const [a, b] = [...PIX.ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      pixPanCss(mx - PIX.pinch.mx, my - PIX.pinch.my); PIX.pinch.mx = mx; PIX.pinch.my = my;
+      const k = d / Math.max(1, PIX.pinch.d);
+      if (k > 1.32 || k < 0.76) {
+        const r = S.getBoundingClientRect();
+        pixZoom(k > 1 ? 1 : -1, mx - r.left - r.width / 2, my - r.top - r.height / 2); PIX.pinch.d = d;
+      }
+      return;
+    }
+    if (!PIX.drag || !last) return;
+    const now = performance.now(), dtm = Math.max(1, now - lastT) / 1000;
+    const [ox, oz] = pixPanCss(e.clientX - last.x, e.clientY - last.y);
+    const k = Math.min(1, dtm / 0.06);
+    PIX.vx = PIX.vx * (1 - k) + (ox / dtm) * k; PIX.vz = PIX.vz * (1 - k) + (oz / dtm) * k;
+    last = { x: e.clientX, y: e.clientY }; lastT = now;
+  });
+  const up = (e) => {
+    if (!PIX.ptr.has(e.pointerId)) return;
+    PIX.ptr.delete(e.pointerId);
+    if (PIX.ptr.size < 2) PIX.pinch = null;
+    if (PIX.ptr.size === 1) { const [a] = [...PIX.ptr.values()]; last = { x: a.x, y: a.y }; lastT = performance.now(); PIX.vx = PIX.vz = 0; return; }
+    if (PIX.ptr.size === 0) {
+      PIX.drag = false; S.classList.remove('drag');
+      if (performance.now() - lastT > 80) PIX.vx = PIX.vz = 0;     // 停住后再松手不滑行
+      const sp = Math.hypot(PIX.vx, PIX.vz), mx = 1400 / Math.pow(2, PIX_LV.length - 1 - PIX.lvl) + 200;
+      if (sp > mx) { PIX.vx *= mx / sp; PIX.vz *= mx / sp; }
+    }
+  };
+  S.addEventListener('pointerup', up); S.addEventListener('pointercancel', up);
+  S.addEventListener('dblclick', (e) => { const [x, y] = rel(e); pixZoom(e.shiftKey ? -1 : 1, x, y); });
+  S.addEventListener('wheel', (e) => {
+    if (!PIX.on) return;
+    e.preventDefault();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+    PIX.wheel += dy;
+    const now = performance.now();
+    if (Math.abs(PIX.wheel) >= (e.ctrlKey ? 24 : 60) && now - PIX.wheelT > 140) {
+      const [x, y] = rel(e); pixZoom(PIX.wheel < 0 ? 1 : -1, x, y); PIX.wheel = 0; PIX.wheelT = now;
+    }
+    clearTimeout(PIX.wheelTO); PIX.wheelTO = setTimeout(() => { PIX.wheel = 0; }, 220);
+  }, { passive: false });
+  // 标注：寺内建筑取院落标注的位置，近看才显示；街区标注远看才显示
+  const C = Object.fromEntries(COURT_LABELS.map((L) => [L.t, L.p]));
+  const at = (t, d) => (C[t] ? [C[t][0], C[t][1] + 1, C[t][2]] : d);
+  PIX.lbl = [
+    ['大雁塔', [PG.x, PG.top + 2, PG.z], 0, 7, 'major'],
+    ['大慈恩寺', [0, 14, 40], 5, 7, ''],
+    ['山门', at('山门', [0, 10, 110]), 0, 4, ''], ['钟楼', at('钟楼', [32, 14, 88]), 0, 3, ''], ['鼓楼', at('鼓楼', [-32, 14, 88]), 0, 3, ''],
+    ['大雄宝殿', at('大雄宝殿', [0, 20, 50]), 0, 4, ''], ['法堂', at('法堂', [0, 16, 12]), 0, 3, ''], ['玄奘三藏院', at('玄奘三藏院', [0, 16, -126]), 0, 4, ''],
+    ['北广场 · 音乐喷泉', [0, 2, -246], 1, 6, 'flat'], ['南广场', [0, 2, 154], 1, 6, 'flat'],
+    ['大唐不夜城（示意）', [0, 18, 760], 3, 7, 'area'], ['大唐芙蓉园（示意）', [905, 24, 640], 3, 7, 'area'],
+  ].map(([t, p, a, b, c]) => {
+    const el = document.createElement('div'); el.className = 'pxl' + (c ? ' ' + c : ''); el.textContent = t; PIX.el.lbl.appendChild(el);
+    return { t, p, a, b, el };
+  });
+}
+function pixLabels(v) {
+  const W = canvas.clientWidth, H = canvas.clientHeight, s = pixScale(v);
+  for (const L of PIX.lbl) {
+    let on = PIX.lvl >= L.a && PIX.lvl <= L.b;
+    if (on) {
+      const x = W / 2 + (L.p[0] * v.R.x + L.p[2] * v.R.z - v.r) * s, y = H / 2 - (L.p[0] * v.U.x + L.p[1] * v.U.y + L.p[2] * v.U.z - v.u) * s;
+      on = x > -80 && x < W + 80 && y > -10 && y < H + 40;
+      if (on) L.el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -100%)`;
+    }
+    L.el.style.visibility = on ? 'visible' : 'hidden';
+  }
+}
+function pixHud(v) {
+  const s = pixScale(v);
+  const nice = [5, 10, 20, 50, 100, 200, 500, 1000, 2000].find((m) => m * s >= 56) || 2000;
+  PIX.el.bar.style.width = Math.round(nice * s) + 'px';
+  PIX.el.barT.textContent = nice >= 1000 ? nice / 1000 + ' km' : nice + ' m';
+  PIX.el.comp.dataset.rot = String(PIX.rot);
+  PIX.el.lvl.textContent = `${PIX.lvl + 1} / ${PIX_LV.length}`;
+  $('pixIn').disabled = PIX.lvl === 0; $('pixOut').disabled = PIX.lvl === PIX_LV.length - 1;
+}
+function pixApi() {
+  return {
+    get on() { return PIX.on; }, enter: pixEnter, exit: pixExit,
+    env: (o) => { if (o) pixSetEnv(o); return Object.assign({}, PIX.env); },
+    set(o) { if (o.lvl !== undefined) PIX.lvl = clamp(o.lvl, 0, PIX_LV.length - 1); if (o.rot !== undefined) PIX.rot = ((o.rot % 4) + 4) % 4; if (o.x !== undefined) PIX.cx = o.x; if (o.z !== undefined) PIX.cz = o.z; pixClamp(); PIX.dirty = true; },
+    state: () => ({ on: PIX.on, lvl: PIX.lvl, rot: PIX.rot, x: PIX.cx, z: PIX.cz, trees: PIX.treeCount, mats: PIX.mats.size, view: PIX.view && { P: PIX.view.P, rw: PIX.view.rw, rh: PIX.view.rh, mpp: PIX.view.mpp } }),
+    frame: (dt) => { PIX.dirty = true; return pixTick(dt || 0.016); },
+    _P: PIX,
+    pan: (dx, dy) => pixPanCss(dx, dy), zoom: (d, x, y) => pixZoom(d, x, y), rotate: (d) => pixRotate(d),
+  };
+}
+
 
 })();</script>
 </body>
