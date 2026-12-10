@@ -1,0 +1,12 @@
+{
+  "title": "潮汐观测站",
+  "subtitle": "Tide Station",
+  "category": "WebGL 交互特效",
+  "summary": "从照片质感的底图重建潮汐观测站、雨中温室和陶艺工坊。在三个场景里调光，投掷发光球和彩弹。",
+  "interaction": "用顶部场景栏切换。拖动转动视角，滚动缩放。点击投掷，G 发光球，P 彩弹，F 手电。",
+  "tags": ["Three.js", "深度重建", "实时光照"],
+  "highlights": ["彩色、深度、法线与分割图查看", "发光球反弹与彩弹飞溅"],
+  "order": 5,
+  "cover": "./tide-station-cover.webp",
+  "palette": { "bg": "#111f22", "primary": "#61dec8", "secondary": "#f19c60" }
+}
