@@ -1,0 +1,12 @@
+{
+  "title": "潮灯岛",
+  "subtitle": "Lantern Islet",
+  "category": "交互原型",
+  "summary": "把一张原创概念图拆成灯塔、松树和角色，在可走的海岛上点亮航标并返回码头。",
+  "interaction": "点地面或用 WASD 和方向键行走。到达地标标记时自动触发事件。",
+  "tags": ["Canvas 2D", "资产拆分", "碰撞与遮挡"],
+  "highlights": ["原图、透明资产与关卡标注", "角色行走与航标任务"],
+  "order": 6,
+  "cover": "./lantern-islet.png",
+  "palette": { "bg": "#11211f", "primary": "#73bca5", "secondary": "#e7b978" }
+}
