@@ -8,7 +8,7 @@
     <title>潮汐观测站 · Tide Station</title>
   </head>
   <body>
-    <main class="station">
+    <main class="station" data-notice-only>
       <header class="masthead">
         <a class="back" href="../">← 展厅</a>
         <div class="title"><span id="scene-english" lang="en">TIDE STATION</span><h1 id="scene-title">潮汐观测站</h1></div>
@@ -22,22 +22,19 @@
       <section id="stage" aria-label="潮汐观测站三维场景" tabindex="0">
         <p id="status" role="status">正在重建场景…</p>
         <div id="reticle" aria-hidden="true"></div>
-        <div class="stage-caption">
-          <div><span id="scene-place">北堤 · 潮位监测室</span><span id="render-note" role="status"></span></div>
-          <span id="hint">拖动转动视角 · 滚动缩放 · 点击投掷</span>
-        </div>
+        <div class="stage-caption"><span id="scene-place">北堤 · 潮位监测室</span><span id="hint">拖动转动视角 · 滚动缩放 · 点击投掷</span></div>
       </section>
       <section class="console" aria-label="场景控制">
         <fieldset>
           <legend>图层</legend>
           <div class="switch" id="maps">
             <button type="button" data-map="0" aria-pressed="true">彩色</button>
-            <button type="button" data-map="1" data-3d aria-pressed="false">深度</button>
-            <button type="button" data-map="2" data-3d aria-pressed="false">法线</button>
+            <button type="button" data-map="1" aria-pressed="false">深度</button>
+            <button type="button" data-map="2" aria-pressed="false">法线</button>
             <button type="button" data-map="3" aria-pressed="false">分割</button>
           </div>
         </fieldset>
-        <fieldset data-effects>
+        <fieldset>
           <legend>投掷</legend>
           <div class="switch" id="tools">
             <button type="button" data-tool="glow" aria-pressed="true"><i class="glow"></i>发光球 <kbd>G</kbd></button>
@@ -45,35 +42,14 @@
             <button type="button" id="clear">清除</button>
           </div>
         </fieldset>
-        <fieldset class="lighting" data-effects>
+        <fieldset class="lighting">
           <legend>光照</legend>
           <label>亮度 <input id="power" type="range" min="0" max="100" value="55" /></label>
           <label>方向 <input id="angle" type="range" min="-85" max="85" value="-36" /></label>
           <button type="button" id="flash" aria-pressed="false">手电 <kbd>F</kbd></button>
         </fieldset>
-        <fieldset>
-          <legend>显示</legend>
-          <div class="switch">
-            <button type="button" id="photo-mode" aria-pressed="false">照片模式</button>
-            <button type="button" id="browser-settings" aria-haspopup="dialog">浏览器设置</button>
-          </div>
-        </fieldset>
       </section>
     </main>
-    <dialog id="graphics-help" aria-labelledby="graphics-title">
-      <h2 id="graphics-title">启用 3D 图形支持</h2>
-      <p>3D 场景使用 WebGL 2。网页无法直接修改浏览器设置。</p>
-      <p id="graphics-instructions"></p>
-      <div id="settings-location" class="switch" hidden>
-        <input id="settings-address" type="text" aria-label="浏览器设置地址" readonly />
-        <button type="button" id="copy-settings">复制地址</button>
-      </div>
-      <p id="graphics-feedback" role="status"></p>
-      <form method="dialog" class="switch dialog-actions">
-        <button type="button" id="retry-3d">重试 3D</button>
-        <button>关闭</button>
-      </form>
-    </dialog>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>
