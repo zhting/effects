@@ -1,0 +1,12 @@
+{
+  "title": "月渡",
+  "subtitle": "Moon Ferry",
+  "category": "互动皮影戏",
+  "summary": "在靛蓝河面的一轮月下，用皮影演绎渡女阿遥与白鹤的相遇。",
+  "interaction": "拖动影偶走位，调节关节与灯光，或播放二十秒自动短剧。",
+  "tags": ["皮影", "2D 关节", "互动短剧"],
+  "highlights": ["两位可操纵影偶", "三种灯场与自动演出"],
+  "order": 7,
+  "cover": "./moon-ferry-cover.webp",
+  "palette": { "bg": "#10141d", "primary": "#b48b4e", "secondary": "#527d96" }
+}
